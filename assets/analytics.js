@@ -27,5 +27,26 @@
     if (e.target.closest('#lang')) send(document.documentElement.dataset.lang === 'en' ? 'lang_to_zh' : 'lang_to_en');
   }, true); // 要在按鈕換文字之前先記，所以用 capture
   document.addEventListener('pointerdown', e => { if (e.target.closest('#pet')) send('demo_pet'); });
+  // 選取信箱後複製，也算想聯絡
+  document.addEventListener('copy', () => { if (String(getSelection()).includes('krischiang')) send('contact_email_copy'); });
+  // 摸狗示範：只記第一次的結果，之後玩家已經知道答案了
+  let first = true;
+  addEventListener('pet-result', e => { if (first && e.detail) { first = false; send(e.detail); } });
+
+  // 讀到哪一段：段落停在畫面中央 2 秒以上才算
+  const seen = (el, n) => {
+    if (!el) return; let t;
+    new IntersectionObserver(([x]) => { clearTimeout(t); if (x.isIntersecting) t = setTimeout(() => send(n), 2000); }, { rootMargin: '-49% 0px -49% 0px' }).observe(el);
+  };
+  const page = location.pathname.split('/').pop() || 'index.html', sec = [...document.querySelectorAll('main section')];
+  const names = {
+    'index.html': [, 'home_1_about', 'home_2_workbench', 'home_3_happydoggy', 'home_4_office', 'home_5_igcards', 'home_6_others', 'home_7_posts'],
+    'workbench.html': [, 'wb_1_problem', 'wb_2_checkin', 'wb_3_deadline', 'wb_4_skill', 'wb_5_writing', 'wb_6_results', 'wb_7_built']
+  }[page];
+  if (names) names.forEach((n, i) => seen(sec[i], 'read_' + n));
+  if (location.pathname.includes('/posts/')) {
+    // 兩種語言各標一次，看得到的那個才會觸發
+    document.querySelectorAll('.prose>div').forEach(d => { const k = d.children; seen(k[Math.floor(k.length / 2)], 'read_post_half'); seen(k[k.length - 1], 'read_post_end'); });
+  }
   document.addEventListener('input', e => { if (e.target.id === 'day') send('demo_deadline'); });
 })();

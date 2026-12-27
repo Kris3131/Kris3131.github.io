@@ -81,18 +81,21 @@ body{--g:#8ed66f}.top{background:var(--g)}
   const tell = (z, e) => { say.innerHTML = T(z, e); };
   const flip = (a, b, ms) => { clearInterval(tick); let k = 0; f(a); tick = setInterval(() => f((k ^= 1) ? b : a), ms); };
   const rest = () => { clear(); phase = 'ready'; pet.classList.remove('gone'); w.style.transform = ''; f('enjoying-01'); tell('牠看起來很放鬆。按住牠，開始摸。', 'It looks relaxed. Press and hold to pet it.'); };
+  const report = r => dispatchEvent(new CustomEvent('pet-result', { detail: r })); // 給統計用
+  let t0 = 0;
   const start = () => {
     if (on || phase !== 'ready') return;
-    on = true; pet.classList.add('hold'); phase = 'fine'; tell('……', '…'); flip('enjoying-01', 'enjoying-02', 520);
+    on = true; t0 = Date.now(); pet.classList.add('hold'); phase = 'fine'; tell('……', '…'); flip('enjoying-01', 'enjoying-02', 520);
     const t = 3000 + Math.random() * 4000;
     later(() => { phase = 'lick'; flip('lip-licking-01', 'lip-licking-02', 380); }, t);
     later(() => { phase = 'turn'; clearInterval(tick); f('turning-away-01'); }, t + 1700);
-    later(() => { on = false; phase = 'gone'; clearInterval(tick); pet.classList.remove('hold'); pet.classList.add('gone'); let k = 0; tick = setInterval(() => { w.src = `assets/img/map-walk-0${(k ^= 1) + 1}.png`; }, 200);
+    later(() => { on = false; phase = 'gone'; report('pet_4_walked_away'); clearInterval(tick); pet.classList.remove('hold'); pet.classList.add('gone'); let k = 0; tick = setInterval(() => { w.src = `assets/img/map-walk-0${(k ^= 1) + 1}.png`; }, 200);
       tell('牠起身走開了。剛剛牠先舔嘴，又把頭轉開，都可能是在說「先這樣就好」。讓牠休息一下。', 'It got up and left. It licked its lips, then turned its head. Both can mean “that’s enough for now”. Let it rest.'); later(rest, 6500); }, t + 4200);
   };
   const stop = () => {
     if (!on) return; on = false; pet.classList.remove('hold'); clear();
-    const p = phase; phase = 'after'; f('relaxed-after-stop-01');
+    const p = phase; phase = 'after';
+    if (Date.now() - t0 > 800) report({ fine: 'pet_1_before_signal', lick: 'pet_2_at_lick', turn: 'pet_3_at_turn' }[p]); // 太短的當作誤觸 f('relaxed-after-stop-01');
     if (p === 'fine') tell('你先停手了，牠還很放鬆。想停就停，沒有對錯。', 'You stopped while it was still relaxed. That’s fine. There’s no wrong time to stop.');
     if (p === 'lick') tell('你看到了。牠剛剛舔了嘴，身體也收回來一點，有時候這是「快夠了」的訊號。', 'You caught it. It licked its lips and drew back a little. Sometimes that means “nearly enough”.');
     if (p === 'turn') tell('牠把頭轉開，你就停手了。這樣牠會知道，說不是有用的。', 'It turned its head and you stopped. Now it knows that saying no works.');
