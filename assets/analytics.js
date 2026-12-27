@@ -27,8 +27,8 @@
     if (e.target.closest('#lang')) send(document.documentElement.dataset.lang === 'en' ? 'lang_to_zh' : 'lang_to_en');
   }, true); // 要在按鈕換文字之前先記，所以用 capture
   document.addEventListener('pointerdown', e => { if (e.target.closest('#pet')) send('demo_pet'); });
-  // 選取信箱後複製，也算想聯絡
-  document.addEventListener('copy', () => { if (String(getSelection()).includes('krischiang')) send('contact_email_copy'); });
+  // 複製信箱也算想聯絡：contact_email＝點或複製，contact_email_copy＝其中用複製的
+  document.addEventListener('copy', () => { if (String(getSelection()).includes('krischiang')) { send('contact_email'); send('contact_email_copy'); } });
   // 摸狗示範：只記第一次的結果，之後玩家已經知道答案了
   let first = true;
   addEventListener('pet-result', e => { if (first && e.detail) { first = false; send(e.detail); } });
