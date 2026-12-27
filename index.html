@@ -1,884 +1,166 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hant" data-lang="zh" data-title-en="Kris | Animal welfare investigator who builds tools">
 <head>
-  <meta charset="utf-8">
-  
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RL8KF7H03V"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-RL8KF7H03V');
-</script>
-<!-- End Google Analytics -->
-
-  
-  <title>inside out</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta property="og:type" content="website">
-<meta property="og:title" content="inside out">
-<meta property="og:url" content="https://kris3131.github.io/index.html">
-<meta property="og:site_name" content="inside out">
-<meta property="og:locale" content="zh_TW">
-<meta property="article:author" content="Kris">
-<meta name="twitter:card" content="summary">
-  
-    <link rel="alternate" href="/atom.xml" title="inside out" type="application/atom+xml">
-  
-  
-    <link rel="shortcut icon" href="/favicon.png">
-  
-  
-    
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/typeface-source-code-pro@0.0.71/index.min.css">
-
-  
-  
-<link rel="stylesheet" href="/css/style.css">
-
-  
-    
-<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
-
-  
-<meta name="generator" content="Hexo 6.3.0"></head>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kris｜動保調查員，也寫程式</title>
+<meta name="description" content="動物保護調查員 Kris 的個人網站：調查工作台、HappyDoggy 遊戲與其他小工具，還有文章和履歷。">
+<meta property="og:title" content="Kris｜動保調查員，也寫程式">
+<meta property="og:description" content="動物保護調查員 Kris 的個人網站：調查工作台、HappyDoggy 遊戲與其他小工具，還有文章和履歷。">
+<meta property="og:type" content="website">
+<script>try{var l=localStorage.getItem('lang')}catch(e){}document.documentElement.dataset.lang=l||(/^zh/i.test(navigator.language)?'zh':'en')</script>
+<link rel="icon" href="assets/img/map-idle-01.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@900&family=Noto+Sans+TC:wght@400;700&family=Noto+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<meta name="claude:search" content="Personal portfolio site of Kris, an animal welfare investigator who builds tools. Visitors toss a pile of paper slips around and clear it with one button, then open the workbench case study, a pixel dog petting demo, the resume and the blog. Bold blue, pink and yellow, in Chinese and English.">
+<style>
+.hero{background:var(--blue);color:#fff;position:relative;height:calc(100svh - 60px);min-height:680px;max-height:1000px;overflow:hidden}
+.hero .txt{position:relative;z-index:2;padding-top:clamp(28px,5vh,64px);pointer-events:none}.hero .txt>*{pointer-events:auto}
+.hero h1{max-width:15em}.hero p{margin:18px 0 22px;max-width:34em}
+.hero :focus-visible{outline-color:var(--yellow)}
+#pile{position:absolute;inset:0;z-index:1}
+.slip{position:absolute;left:0;top:0;width:var(--sw);height:var(--sh);padding:9px 12px;border-radius:3px;color:var(--ink);line-height:1.25;user-select:none;touch-action:pan-y;cursor:grab;will-change:transform;box-shadow:0 1px 0 rgba(14,20,80,.55);
+background-image:radial-gradient(circle at 50% 0,var(--blue) 2.6px,transparent 3px);background-size:12px 6px;background-repeat:repeat-x;background-position:0 -2px}
+.slip b{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(.82rem,1.3vw,1.02rem);padding-top:3px}
+.slip i{position:absolute;right:8px;bottom:6px;font-style:normal;font-size:.8rem;font-weight:700;opacity:0;transition:opacity .3s}
+.tidy .slip{transition:transform .65s cubic-bezier(.2,.9,.25,1.06);cursor:default}
+.tidy .slip:not(.human){opacity:1}.tidy .slip i{opacity:1;transition-delay:.7s}
+.human{width:var(--hw);height:var(--hh);background:#fff;border:3px solid var(--red);transform:translateY(-300px);visibility:hidden;padding:12px 14px}
+.tidy .human{visibility:visible}.human b{font-size:clamp(.95rem,1.9vw,1.4rem)}.human i{color:var(--red);font-size:.9rem}
+@media(max-width:700px){.hero{min-height:780px}.slip{padding:7px 9px}.human{padding:9px}.tidy .slip:not(.human) i{display:none}.tidy .human i{display:none}}
+.about{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.about img{border-radius:6px;width:100%;aspect-ratio:3/4;object-fit:cover}
+.about .lead{margin-top:22px}
+@media(max-width:700px){.about{grid-template-columns:minmax(0,1fr)}.about img{aspect-ratio:4/3;object-position:50% 12%}}
+.wb{background:var(--pink)}.wb h3,.hd h3{font-size:clamp(1.75rem,3.6vw,2.9rem);line-height:1.2;margin-bottom:20px}
+.wins{position:relative;height:430px}
+.win{position:absolute;width:min(300px,68%);background:#fff;border:2px solid var(--ink);border-radius:6px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.9,.25,1.05);left:calc(var(--i)*7%);top:calc(var(--i)*78px);box-shadow:0 3px 0 var(--ink)}
+.win strong{display:block;background:var(--ink);color:#fff;padding:5px 12px;font-size:.92rem}
+.win span.f{display:flex;gap:10px;padding:9px 12px;font-size:.92rem;line-height:1.5}
+.win mark{background:var(--yellow);color:inherit;font-weight:700;padding:0 4px}
+.wins:hover .win{transform:translate(calc((var(--i) - 2)*10px),calc((var(--i) - 2)*7px))}
+.hd{background:#8ed66f;position:relative;overflow:hidden;padding-bottom:150px}
+.hd .dog{background:none;border:0;padding:0;display:block;margin-inline:auto;width:min(420px,100%)}
+.hd .dog img{width:100%}
+.walk{position:absolute;bottom:26px;left:0;width:102px;animation:walk 26s linear infinite}
+.walk img{width:102px}.walk img+img{display:none}.walk.b{animation-duration:37s;animation-delay:-14s}.walk.b img{filter:brightness(.55) saturate(.8)}
+@keyframes walk{0%{transform:translateX(100vw)}100%{transform:translateX(-120px)}}
+.off{background:#0a0a12;color:#f0e8d2}.off .note{color:#c9c2ae}
+.office{position:relative;width:100%;max-width:624px;margin-inline:auto;aspect-ratio:416/368}
+.office>img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}.office>img.on{opacity:1}
+.who{position:absolute;width:3.85%;aspect-ratio:1;background:url(assets/img/office-people.png) 0 0/1600% 100%;image-rendering:pixelated;transition:left 3s linear,top 3s linear}
+.seasons{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.seasons button{min-height:44px;padding:0 16px;border:2px solid #ecb034;background:none;border-radius:6px;font-weight:700}.seasons button[aria-pressed=true]{background:#ecb034;color:#0a0a12}
+.fan{display:flex;justify-content:center;padding-block:20px}.fan img{width:min(230px,36vw);border-radius:4px;transition:transform .4s cubic-bezier(.2,.9,.25,1.05);box-shadow:0 2px 0 rgba(14,20,80,.35)}
+.fan img:nth-child(1){transform:rotate(-7deg) translateX(18%)}.fan img:nth-child(2){z-index:1}.fan img:nth-child(3){transform:rotate(7deg) translateX(-18%)}
+.fan:hover img:nth-child(1){transform:rotate(-9deg) translateX(2%)}.fan:hover img:nth-child(3){transform:rotate(9deg) translateX(-2%)}
+.yel{background:var(--yellow)}
+.list{list-style:none;margin:36px 0 0;padding:0;border-top:2px solid var(--ink)}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 32px;padding:22px 0;border-bottom:2px solid var(--ink)}
+.list p{margin:0}.list .note{color:inherit;margin-top:6px}
+@media(max-width:700px){.list li{grid-template-columns:minmax(0,1fr)}}
+.posts{list-style:none;padding:0;margin:28px 0}.posts a{display:block;padding:20px 0;border-bottom:2px solid var(--line);text-decoration:none;font-family:var(--disp);font-weight:900;font-size:clamp(1.15rem,2.2vw,1.6rem);line-height:1.4}.posts a:hover{color:var(--blue);border-color:var(--blue)}.posts small{display:block;font:400 .95rem/1.6 var(--body);color:var(--soft)}
+</style>
+</head>
 <body>
-  <div id="container">
-    <div id="wrap">
-      <header id="header">
-  <div id="banner"></div>
-  <div id="header-outer" class="outer">
-    <div id="header-title" class="inner">
-      <h1 id="logo-wrap">
-        <a href="/" id="logo">inside out</a>
-      </h1>
-      
-        <h2 id="subtitle-wrap">
-          <a href="/" id="subtitle">web development</a>
-        </h2>
-      
-    </div>
-    <div id="header-inner" class="inner">
-      <nav id="main-nav">
-        <a id="main-nav-toggle" class="nav-icon"></a>
-        
-          <a class="main-nav-link" href="/">Home</a>
-        
-          <a class="main-nav-link" href="/archives">Archives</a>
-        
-      </nav>
-      <nav id="sub-nav">
-        
-          <a id="nav-rss-link" class="nav-icon" href="/atom.xml" title="RSS Feed"></a>
-        
-        <a id="nav-search-btn" class="nav-icon" title="搜尋"></a>
-      </nav>
-      <div id="search-form-wrap">
-        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜尋"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://kris3131.github.io"></form>
-      </div>
-    </div>
-  </div>
-</header>
-
-      <div class="outer">
-        <section id="main">
-  
-    <article id="post-2023-05-01-become_software_engineer_for_three_month" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2023/05/01/2023-05-01-become_software_engineer_for_three_month/" class="article-date">
-  <time class="dt-published" datetime="2023-04-30T16:00:00.000Z" itemprop="datePublished">2023-05-01</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2023/05/01/2023-05-01-become_software_engineer_for_three_month/">轉職的職涯規劃：你只是 entry level 別想太多</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>看到標題別生氣，絕對沒有 diss 的意思，也不是說「多想」顯得自己蠢，更像個心路歷程的紀錄。<br>這篇文章紀錄成為工程師的第四個月前與三位前輩 Alaster、KK、 老莫 小聚的心得，首先會先說明從入職後出現的煩惱、為什麼會出現這樣的煩惱、這三位講者分享的內容是如何解決我內心的惶恐以及接下來的規劃。</p>
-<h3 id="不是只有少年才有煩惱"><a href="#不是只有少年才有煩惱" class="headerlink" title="不是只有少年才有煩惱"></a>不是只有少年才有煩惱</h3><p>在該成家立業的年紀做了一個很叛逆的決定，轉職成為軟體工程師，也因為轉職，一切歸零也讓一切很沒安全感。<br>不確定是不是也有轉職者有和我面對相同的困擾：<strong>覺得過去的時間已經不復返，所以戰戰兢兢選擇每一步，想知道要怎麼成為 senior 、然後又急得想追上『別人』的進度</strong><br>我想自己的「擔心」「焦慮」應該都算正常，畢竟不熟悉這個領域嘛，<br>但因為覺得自己的困擾更像是無頭蒼蠅的擔憂，所以又在分析一下自己的問題是：<strong>要如何降低這樣的內心壓力，不至於讓自己 burn out ，更 enjoy Happy Coding 過程，以及享受重新選擇的 career path 的機會</strong></p>
-<p>帶著心中的問題，我參加了三場小聚，每場小聚的主軸是工程師的職涯規劃與經驗分享，不過三位分享者的背景經歷都不同，所以切角不同，但想表達的核心概念應該差不多：別怕就去試吧！</p>
-<h3 id="Al-你要走哪一條路：其實每一條路徑都有一些具體的指標"><a href="#Al-你要走哪一條路：其實每一條路徑都有一些具體的指標" class="headerlink" title="Al 你要走哪一條路：其實每一條路徑都有一些具體的指標"></a>Al 你要走哪一條路：其實每一條路徑都有一些具體的指標</h3><p>軟體工程師的價值是「解決問題、創造價值」<br>轉職者的第一份工作，得來不易。要怎麼選擇第一份轉職工作，每個人的優先考量重點都不相同，但是入職後的想法跟作為就顯得更重要了。</p>
-<ul>
-<li>融入開發流程</li>
-<li>下班與週末進修(實作專案)</li>
-<li>工程師本質？如何創造工程師價值</li>
-</ul>
-<ol>
-<li>工程能力</li>
-<li>影響力<br><a target="_blank" rel="noopener" href="https://dropbox.github.io/dbx-career-framework/what_is_impact.html">Dropbox Engineering Career Framework</a><br><a target="_blank" rel="noopener" href="https://glennsantos.com/mozilla-engineering-career-track/">Mozilla Engineering Career Track</a></li>
-</ol>
-<p><strong>內化成為行為準則的</strong>推薦書單：<br>A Philosophy of Software Design<br>Clean Code</p>
-<p><a target="_blank" rel="noopener" href="https://medium.com/@amber.fragments/explainthis-%E5%88%86%E4%BA%AB%E6%9C%83%E7%AD%86%E8%A8%98-feaf18d89091">額外補充完整分享會內容</a></p>
-<h3 id="KK-你只是-Entry-level-：-先勇敢嘗試"><a href="#KK-你只是-Entry-level-：-先勇敢嘗試" class="headerlink" title="KK 你只是 Entry level ： 先勇敢嘗試"></a>KK 你只是 Entry level ： 先勇敢嘗試</h3><p>因為在 ExplainThis 的會後小聚，有機會認識到 KK ，與 KK 聊到關於入職後的擔心，他分享到一個很重要的觀念，<strong>你只是 Entry level 先勇敢嘗試，找到自己的價值後再去擔心接下來的問題。</strong><br>這句話提醒了我，我的焦慮不是重點，而是應該要好好把握還可以嘗試的機會。</p>
-<h3 id="老莫台中充電聚：邊探索邊玩，你會發現多了一些抉擇機會"><a href="#老莫台中充電聚：邊探索邊玩，你會發現多了一些抉擇機會" class="headerlink" title="老莫台中充電聚：邊探索邊玩，你會發現多了一些抉擇機會"></a>老莫台中充電聚：邊探索邊玩，你會發現多了一些抉擇機會</h3><p>老莫技能範疇很廣，前端、後端、Infra ……<br>他對於職涯目標很明確，帶給我的更多的啟發是在於踏出嘗試的那一步，因為想要成為 tech lead 所以努力補足自己欠缺的部分，像是擴展自己硬實力，努力加強軟實力。說是熱情，我更覺得像是執著，一種對自己的要求，這樣的態度有時候覺得很需要大家聚在一起，一起鼓勵、一起成長：）</p>
-<h3 id="最後"><a href="#最後" class="headerlink" title="最後"></a>最後</h3><p>內化三位分享者的內容，加上自己的感想，心目中已經有稍微清晰想要成為的樣子，雖然還是會緊張，但不至於焦慮。<br>那因為今天是剛好滿三個月的試用期，這裡接下的三個月我朝向全端工程師，除了在熟悉現有的框架與技術，想要帶著一些玩樂性質探索新工具，與熟練基本的技術能力。寫出 Clean Code 是個很美的事，雖然我不能馬上達到，但會以這個為目標。</p>
-<p>半年後在一篇半年心得吧：）</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://kris3131.github.io/2023/05/01/2023-05-01-become_software_engineer_for_three_month/" data-id="clh4fbcgc0013uow69i4f28nn" data-title="轉職的職涯規劃：你只是 entry level 別想太多" class="article-share-link">Share</a>
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/though/" rel="tag">though</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-2023-03-19-setUpMssqul" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2023/03/19/2023-03-19-setUpMssqul/" class="article-date">
-  <time class="dt-published" datetime="2023-03-18T16:00:00.000Z" itemprop="datePublished">2023-03-19</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2023/03/19/2023-03-19-setUpMssqul/">Set up MSSQL in Node.js</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h3 id="install-Docker"><a href="#install-Docker" class="headerlink" title="install Docker"></a>install Docker</h3><p><a target="_blank" rel="noopener" href="https://docs.docker.com/desktop/install/mac-install/">Docker docs</a></p>
-<h3 id="use-docker-to-install-SQL-Server-for-mac-intel-chip"><a href="#use-docker-to-install-SQL-Server-for-mac-intel-chip" class="headerlink" title="use docker to install SQL Server(for mac intel chip)"></a>use docker to install SQL Server(for mac intel chip)</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ sudo docker pull mcr.microsoft.com/mssql/server:2023-latest</span><br></pre></td></tr></table></figure>
-
-<p>Note : You can change the version you want by change the year of latest version</p>
-<h3 id="launch-SQL-Server-image-in-docker"><a href="#launch-SQL-Server-image-in-docker" class="headerlink" title="launch SQL Server image in docker"></a>launch SQL Server image in docker</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ docker run -d --name sql_server_test -e &#x27;ACCEPT_EULA=Y&#x27; -e &#x27;SA_PASSWORD=password&#x27; -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest</span><br></pre></td></tr></table></figure>
-
-<p>Note :</p>
-<ul>
-<li>Docker command Line - Cli</li>
-</ul>
-<h3 id="install-mssql-cli"><a href="#install-mssql-cli" class="headerlink" title="install mssql cli"></a>install mssql cli</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ npm i -g sql-cli</span><br></pre></td></tr></table></figure>
-
-<p>Note : <a target="_blank" rel="noopener" href="https://www.npmjs.com/package/sql-cli">mssql-cli</a></p>
-<h3 id="use-mssql-cli-to-test-whether-MSSQL-install-success"><a href="#use-mssql-cli-to-test-whether-MSSQL-install-success" class="headerlink" title="use mssql-cli to test whether MSSQL install success"></a>use mssql-cli to test whether MSSQL install success</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ mssql -u sa -p password</span><br></pre></td></tr></table></figure>
-
-<h3 id="download-GUI-for-MSSQL-Azure-Data-Studio"><a href="#download-GUI-for-MSSQL-Azure-Data-Studio" class="headerlink" title="download GUI for MSSQL - Azure Data Studio"></a>download GUI for MSSQL - Azure Data Studio</h3><p><a target="_blank" rel="noopener" href="https://learn.microsoft.com/zh-tw/sql/azure-data-studio/download-azure-data-studio?view=sql-server-ver16&tabs=redhat-install,redhat-uninstall">download Azure Data Studio</a></p>
-<h3 id="MSSQL-connection-in-Node-js"><a href="#MSSQL-connection-in-Node-js" class="headerlink" title="MSSQL connection in Node.js"></a>MSSQL connection in Node.js</h3><p><a target="_blank" rel="noopener" href="https://github.com/Kris3131/mssql-node-connection">Github an example of MSSQL connection</a></p>
-<p>Note : Make sure server is running in Docker containers</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://kris3131.github.io/2023/03/19/2023-03-19-setUpMssqul/" data-id="clh4fbcgd0015uow6eowm9j7y" data-title="Set up MSSQL in Node.js" class="article-share-link">Share</a>
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Data-Base/" rel="tag">Data-Base</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-2023-01-11-changeCareerPath" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2023/01/11/2023-01-11-changeCareerPath/" class="article-date">
-  <time class="dt-published" datetime="2023-01-10T16:00:00.000Z" itemprop="datePublished">2023-01-11</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2023/01/11/2023-01-11-changeCareerPath/">跳痛 - 轉職工程師不容易</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>我成功轉職，每一場面試都是獨一無二的，因此這個只是個參考經驗，不代表一定會成功，僅供參考!每個人看對於推薦信、個人履歷都有不同標準或是想法。假如請五個前輩或是同學過目，那就有五種意見，哪些意見要參考或依照什麼標準，請斟酌服用，不然求職焦慮的蔓延，不是好克服的心理狀態。</p>
-<p>文章主要會先從個人經歷、中間的過程與最後的求職準備，</p>
-<h3 id="經歷"><a href="#經歷" class="headerlink" title="經歷"></a>經歷</h3><p>先說說我的經歷吧，大學唸<strong>公共行政</strong>，上課的期間對於台灣歷史與政治產生興趣，因此研究所念<strong>政治系</strong>。<br>畢業以後同時<strong>經營網拍</strong>與<strong>準備國考</strong>。經過一些時間後，身心俱疲。調整心態後，因為網拍的經驗，所以選擇上<strong>數位行銷</strong>的課程。課程後進入<strong>數位廣告公司</strong>，擔任數位廣告業務，就此展開媒體旅程。</p>
-<p>媒體的產業有辛酸、有趣，在這個產業待一段時間，從不同角度體驗產業的觀點，<strong>產生新的視角高度後，也開始思索未來的發展性與自己的人生規劃</strong>。回歸，究竟哪一種生活狀態更符合自己的個性，成為轉職的萌芽。但這個階段我其實還沒有接觸『 程式 』，更精確地來說，我沒有自己寫過程式。</p>
-<h3 id="師父領入門修行在個人"><a href="#師父領入門修行在個人" class="headerlink" title="師父領入門修行在個人"></a>師父領入門修行在個人</h3><p>在開始上課前我有稍微聽過朋友分享，主要分享程式人生的優勢與需要思考的問題，好的部分可以參考網路資料，各種推坑的優勢，但需要特別思考的部分是：<strong>沒有止境的學習，沒有止境沒有在開玩笑</strong>。評估自己的耐心、毅力、學習力。這三個無法排序，每一種能力都很重要，而且是一種磨練。</p>
-<h2 id="面試要件"><a href="#面試要件" class="headerlink" title="面試要件"></a>面試要件</h2><p>上玩各種課程後，以為自己懂了，摩拳擦掌的準備接下來的面試。整理了一下我認為的<strong>面試有幾個要件：求職目標設定、投遞履歷前的準備、自我推薦信與履歷、面試前準備、運氣、心態</strong>。其中『自我推薦信與履歷』、『面試前準備』是可控因素，可以投資把握的。</p>
-<h2 id="求職目標"><a href="#求職目標" class="headerlink" title="求職目標"></a>求職目標</h2><p>每個人的目標不同，有些是全職的求職者，有些還有工作(在職)。對全職求職者來說，求職目標也會有差別，可能有些人想先準備個人專案、再提升專業知識等等。需要花點時間釐清自己的求職目標是什麼，以我來說設定很簡單，<strong>作品集的部分依照現有專案添加新功能，在兩個月內求職成功</strong>。要達成這個目標我需要的準備是：<strong>篩選與整理作品集、每天規定自己需要投遞履歷的間數</strong>。有了簡單的方向，接下來的準備都是隨機調整。</p>
-<h2 id="投遞履歷前準備"><a href="#投遞履歷前準備" class="headerlink" title="投遞履歷前準備"></a>投遞履歷前準備</h2><p>投遞履歷前的準備：重點在作品集同時查看職缺，</p>
-<ol>
-<li>查看職缺：這個部分很主觀，但是可以條列出自己的方向(公司規模、產品、文化、薪資福利等)，投遞或面試的過程可能對於公司會有不同看法。</li>
-<li>作品集：為什麼工程師面試需要有作品集？這個問題有兩派，但我個人的想法是：<strong>自己是轉職者，在技術能力上肯定是需要資料佐證，因此作品集是加快面試官可以知道能力程度最快的方法</strong>。另外有些人認為作品集不可以包含線上課程的作業，有些人直接把作業放在履歷上也找到工作，我自己的做法是折衷，以現有的作品再增加新功能。這一段準備期間也花了兩週多的時間。</li>
-</ol>
-<h2 id="自我推薦信與履歷"><a href="#自我推薦信與履歷" class="headerlink" title="自我推薦信與履歷"></a>自我推薦信與履歷</h2><p>自我推薦信好像很簡單，先說我是誰，剛好看到有職缺，因此來投遞履歷，最後說希望有面試機會。看似段落沒有什麼問題，所以重點會在內容。身為轉職者，除了過往的專案的經驗，就沒有其他內容。因此我將重點放在：</p>
-<ol>
-<li>說明我是誰</li>
-<li>過去的工作經驗</li>
-<li>為什麼樣的因緣轉職</li>
-<li>轉職期間會哪些技術能力</li>
-</ol>
-<p>自我推薦信完成後，記得請工程師的朋友或是前輩們過目，看看是否有需要修改或調整的地方。依照目前的求職經驗，可以先投一些公司(大概 10~15 家)測測自我推薦信的效果，假如沒有收到回覆再次調整。</p>
-<p>履歷的修改，以簡單扼要為主，當然排版不能太凌亂，可以參考 cakeresume 中的範例。完成後同樣要請別人幫忙看一下。</p>
-<p>不用覺得害羞或是不好意思，請別人幫忙的主要原因是：怕自我感覺良好而錯失機會! 有些時候會因為我覺得很棒啊，但是自我推薦信沒有符合公司需求而被刷掉，或是履歷沒有提到相關經驗等等。因此請別人幫忙看自我推薦信、履歷可以幫助找到盲點，針對盲點修改後再重複以上步驟。</p>
-<h2 id="面試前準備"><a href="#面試前準備" class="headerlink" title="面試前準備"></a>面試前準備</h2><p>面試前準備是最緊張的部分，因為不知道公司會問什麼。有些公司會有些前測的題目，問題都是可以在網路上找到相關的解題方向，不外乎是 Leetcode 或是說明原理概念。面試問題就考驗臨場反應，<strong>知之為知之，不知為不知</strong>。千萬不要硬要回答，而隨便塞了理論或概念，若是不確定概念也可以詢問面試官，<strong>參與討論有時候也是了解公司與團隊的方式</strong>。準備方向也是可以參考網路上資源，<strong>JavaScript 基本概念、網路概念。專案熟悉度：為什麼使用這個套件、說明套件原理等等</strong></p>
-<h2 id="運氣"><a href="#運氣" class="headerlink" title="運氣"></a>運氣</h2><p>『運氣』這件事就詭譎了，<strong>別人覺得你很幸運，但也許在你眼中只是剛好。這個『剛好』是因為有先前的準備，因此也不是從天掉下來的幸運。</strong>老套的一句話『機會是留給準備好的人』，這句話應證了每個得來不易的機會都是難得的，因此前置的準備需要花很多心力。</p>
-<h2 id="心態"><a href="#心態" class="headerlink" title="心態"></a>心態</h2><p>沒有事情是一帆風順的，至少在我身上沒有發生過。海投 80 + 以上的公司，真正到有面試大概是 1&#x2F;10 的機會，拿到 offer 又是另外一個機率。回想過去的行銷漏斗，一層一層真正成為漏斗下方接住的客戶，很少。因此一定要有個心理準備，沒有準備好的時候，只有不斷迭代調整才能往前。履歷投下去就對了，有面試機會，先去了再說!</p>
-<p>今天先到這裡，面試其實還有很多細節，但是講個大概，剩下的先把履歷丟出去，發現問題再回頭調整，問問有經驗的人，幫助會很大。<br>希望大家都可以找到理想中的工作與狀態，接下來的挑戰，是上工了!</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://kris3131.github.io/2023/01/11/2023-01-11-changeCareerPath/" data-id="clh4fbcga000yuow62z2o74lj" data-title="跳痛 - 轉職工程師不容易" class="article-share-link">Share</a>
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/thoughts/" rel="tag">thoughts</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-2022-11-21-RunningSumof1dArray" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2022/11/21/2022-11-21-RunningSumof1dArray/" class="article-date">
-  <time class="dt-published" datetime="2022-11-20T16:00:00.000Z" itemprop="datePublished">2022-11-21</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2022/11/21/2022-11-21-RunningSumof1dArray/">LeetCode - Running Sum Of 1d Array</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h3 id="題目"><a href="#題目" class="headerlink" title="題目"></a>題目</h3><ul>
-<li>inputs <code>nums</code> 是一個陣列</li>
-<li>outputs 的結果是 <code>runningSum[i] = sum(nums[0]…nums[i])</code></li>
-</ul>
-<h3 id="example"><a href="#example" class="headerlink" title="example"></a>example</h3><p><code>Input: nums = [1,2,3,4]</code><br><code>Output: [1,3,6,10]</code><br><code>Explanation: Running sum is obtained as follows: [1, 1+2, 1+2+3, 1+2+3+4].</code></p>
-<h3 id="思考"><a href="#思考" class="headerlink" title="思考"></a>思考</h3><ul>
-<li>iteration, 不可以超過 nums length</li>
-<li>儲存加起來的值</li>
-<li>-&gt; index[0] 不動 -&gt; index[1] &#x3D; index[0] + index[1]</li>
-<li>-&gt; index[1] 不動 -&gt; index[2] &#x3D; index[1] + index[2]</li>
-<li>…</li>
-<li>index[i + 1] &#x3D; index[i] + index [i+1]</li>
-</ul>
-<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">sum</span>(<span class="params">nums</span>) &#123;</span><br><span class="line">  <span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i &lt; nums.<span class="property">length</span> - <span class="number">1</span>; i++) &#123;</span><br><span class="line">    <span class="keyword">let</span> temp = nums[i] + nums[i + <span class="number">1</span>]</span><br><span class="line">    nums[i + <span class="number">1</span>] = temp</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">return</span> nums</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">let</span> nums = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>]</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title function_">sum</span>(nums))</span><br></pre></td></tr></table></figure>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://kris3131.github.io/2022/11/21/2022-11-21-RunningSumof1dArray/" data-id="clh4fbcgb0010uow68e5s9g5y" data-title="LeetCode - Running Sum Of 1d Array" class="article-share-link">Share</a>
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/JavaScript/" rel="tag">JavaScript</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-2022-11-07-install-vim" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2022/11/07/2022-11-07-install-vim/" class="article-date">
-  <time class="dt-published" datetime="2022-11-06T16:00:00.000Z" itemprop="datePublished">2022-11-07</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2022/11/07/2022-11-07-install-vim/">Vim, 隨時補充</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>2022-11-07 </p>
-<h3 id="install-vim"><a href="#install-vim" class="headerlink" title="install vim"></a>install vim</h3><p>用部落格來練練 vim </p>
-<p>網路上有許多入門資源，我直接參考 <a target="_blank" rel="noopener" href="https://github.com/iggredible/Learn-Vim">learn-vim</a></p>
-<p>先 install 吧</p>
-<p>有兩個資源可以參考：</p>
-<ol>
-<li><a target="_blank" rel="noopener" href="https://www.vim.org/download.php">vim-web-side</a></li>
-<li><a target="_blank" rel="noopener" href="https://github.com/vim/vim">vim-github</a></li>
-</ol>
-<p>我覺得 GitHub 比較清楚，依照電腦系統不同，有不一樣的安裝方式，以下是 Mac intel 晶片的安裝方式</p>
-<ol>
-<li><p><a target="_blank" rel="noopener" href="https://brew.sh/index_zh-tw">安裝 brew</a></p>
-</li>
-<li><p><code>brew install vim</code></p>
-</li>
-<li><p>安裝結束：<strong>安裝的時間滿久的，不確定是我電腦跑得比較慢，還是本身安裝時間就長</strong></p>
-</li>
-</ol>
-<p>簡單指令介紹</p>
-<ul>
-<li>開啟檔案 ： <code>vim fileName</code></li>
-<li>退出： <code>:q</code></li>
-<li>存檔： <code>:w</code></li>
-</ul>
-<p>兩個指令可以同時使用，<code>:wq</code> -&gt; 存檔並退出</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://kris3131.github.io/2022/11/07/2022-11-07-install-vim/" data-id="clh4fbcg8000uuow6c07n8l29" data-title="Vim, 隨時補充" class="article-share-link">Share</a>
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/text-editor/" rel="tag">text-editor</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-2022-11-07-leetcode" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2022/11/07/2022-11-07-leetcode/" class="article-date">
-  <time class="dt-published" datetime="2022-11-06T16:00:00.000Z" itemprop="datePublished">2022-11-07</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2022/11/07/2022-11-07-leetcode/">Leetcode 隨時更新</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h3 id="判斷身分證字號是否有效"><a href="#判斷身分證字號是否有效" class="headerlink" title="判斷身分證字號是否有效"></a>判斷身分證字號是否有效</h3><p><a target="_blank" rel="noopener" href="https://www.wikiwand.com/zh/%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E5%9C%8B%E6%B0%91%E8%BA%AB%E5%88%86%E8%AD%89#/%E7%B7%A8%E8%99%9F%E8%A6%8F%E5%89%87">編號規則</a></p>
-<ol>
-<li>首碼 -&gt; 戶籍地</li>
-<li>有效碼公式<br>假設身分證字號為<code>A123456789</code><ul>
-<li>A 轉換為數值是 10，</li>
-<li>每一碼拆開後分別編號</li>
-<li>每一個數字依序乘上 1、9、8、7、6、5、4、3、2、1、1</li>
-<li>最後再相加</li>
-<li>然後再除以 10</li>
-<li>整除就是有效之身分證號碼</li>
-</ul>
-</li>
-</ol>
-<table>
-<thead>
-<tr>
-<th>順序</th>
-<th>n1</th>
-<th>n2</th>
-<th>n3</th>
-<th>n4</th>
-<th>n5</th>
-<th>n6</th>
-<th>n7</th>
-<th>n8</th>
-<th>n9</th>
-<th>n10</th>
-<th>n11</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>號碼</td>
-<td>1</td>
-<td>0</td>
-<td>1</td>
-<td>2</td>
-<td>3</td>
-<td>4</td>
-<td>5</td>
-<td>6</td>
-<td>7</td>
-<td>8</td>
-<td>9</td>
-</tr>
-<tr>
-<td>乘</td>
-<td>1</td>
-<td>9</td>
-<td>8</td>
-<td>7</td>
-<td>6</td>
-<td>5</td>
-<td>4</td>
-<td>3</td>
-<td>2</td>
-<td>1</td>
-<td>1</td>
-</tr>
-</tbody></table>
-<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">isValidTWId</span>(<span class="params">str</span>) &#123;</span><br><span class="line">  <span class="keyword">if</span> (str.<span class="property">length</span> !== <span class="number">10</span>) <span class="keyword">return</span> <span class="literal">false</span></span><br><span class="line">  <span class="comment">// 首碼-&gt;戶籍碼</span></span><br><span class="line">  <span class="keyword">const</span> n = <span class="title function_">alphaToNumber</span>(str[<span class="number">0</span>])</span><br><span class="line">  <span class="comment">// 十位數拆開</span></span><br><span class="line">  <span class="keyword">const</span> firstNumber = <span class="title class_">Math</span>.<span class="title function_">floor</span>(n / <span class="number">10</span>)</span><br><span class="line">  <span class="keyword">const</span> secondNumber = n % <span class="number">10</span></span><br><span class="line"></span><br><span class="line">  <span class="comment">// 每一個數字依序乘上1、9、8、7、6、5、4、3、2、1、1，最後再相加</span></span><br><span class="line">  <span class="keyword">let</span> sum = firstNumber * <span class="number">1</span> + secondNumber * <span class="number">9</span></span><br><span class="line">  <span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">1</span>; i &lt; str.<span class="property">length</span> - <span class="number">1</span>; i++) &#123;</span><br><span class="line">    sum += str[i] * (<span class="number">9</span> - i)</span><br><span class="line">  &#125;</span><br><span class="line">  sum += <span class="title class_">Number</span>(str[<span class="number">9</span>])</span><br><span class="line">  <span class="keyword">return</span> sum % <span class="number">10</span> === <span class="number">0</span></span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">function</span> <span class="title function_">alphaToNumber</span>(<span class="params">alpha</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> mapping = &#123;</span><br><span class="line">    <span class="attr">A</span>: <span class="number">10</span>,</span><br><span class="line">    <span class="attr">B</span>: <span class="number">11</span>,</span><br><span class="line">    <span class="attr">C</span>: <span class="number">12</span>,</span><br><span class="line">    <span class="attr">D</span>: <span class="number">13</span>,</span><br><span class="line">    <span class="attr">E</span>: <span class="number">14</span>,</span><br><span class="line">    <span class="attr">F</span>: <span class="number">15</span>,</span><br><span class="line">    <span class="attr">G</span>: <span class="number">16</span>,</span><br><span class="line">    <span class="attr">H</span>: <span class="number">17</span>,</span><br><span class="line">    <span class="attr">I</span>: <span class="number">34</span>,</span><br><span class="line">    <span class="attr">J</span>: <span class="number">18</span>,</span><br><span class="line">    <span class="attr">K</span>: <span class="number">19</span>,</span><br><span class="line">    <span class="attr">L</span>: <span class="number">20</span>,</span><br><span class="line">    <span class="attr">M</span>: <span class="number">21</span>,</span><br><span class="line">    <span class="attr">N</span>: <span class="number">22</span>,</span><br><span class="line">    <span class="attr">O</span>: <span class="number">35</span>,</span><br><span class="line">    <span class="attr">P</span>: <span class="number">23</span>,</span><br><span class="line">    <span class="attr">Q</span>: <span class="number">24</span>,</span><br><span class="line">    <span class="attr">R</span>: <span class="number">25</span>,</span><br><span class="line">    <span class="attr">S</span>: <span class="number">26</span>,</span><br><span class="line">    <span class="attr">T</span>: <span class="number">27</span>,</span><br><span class="line">    <span class="attr">U</span>: <span class="number">28</span>,</span><br><span class="line">    <span class="attr">V</span>: <span class="number">29</span>,</span><br><span class="line">    <span class="attr">W</span>: <span class="number">32</span>,</span><br><span class="line">    <span class="attr">X</span>: <span class="number">30</span>,</span><br><span class="line">    <span class="attr">Y</span>: <span class="number">31</span>,</span><br><span class="line">    <span class="attr">Z</span>: <span class="number">33</span>,</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">return</span> mapping[alpha]</span><br><span class="line">&#125;</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title function_">isValidTWId</span>(<span class="string">&#x27;A123456789&#x27;</span>))</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title function_">isValidTWId</span>(<span class="string">&#x27;A234567890&#x27;</span>))</span><br></pre></td></tr></table></figure>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://kris3131.github.io/2022/11/07/2022-11-07-leetcode/" data-id="clh4fbcg9000wuow6f9hlgzv6" data-title="Leetcode 隨時更新" class="article-share-link">Share</a>
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/concept/" rel="tag">concept</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-2022-11-05-open-source" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2022/11/05/2022-11-05-open-source/" class="article-date">
-  <time class="dt-published" datetime="2022-11-04T16:00:00.000Z" itemprop="datePublished">2022-11-05</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2022/11/05/2022-11-05-open-source/">Open Source</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>先說為什麼會踏入 Open Source 的世界？自從轉換跑道後，時常聽到開源專案，但總是沒有時間好好研究到底什麼是<strong>開源</strong>。<br>這次可以有機會參加<strong>踏入開源的活動</strong>(雖然說”這次”…但也其實發文時間與活動時間中間間隔有點久)。不管怎樣，感謝我的爸爸媽媽，當然也是要謝謝 Alpha Camp 特別舉辦講座。</p>
-<p>我的母校 Alpha Camp 每次辦的講座與活動，通常我只要看到『欸這什麼』都會立馬報名聽聽看。當然有時候也會想說，聽不懂怎麼辦，別擔心，我記得活動報名前就有個貼心小提醒</p>
-<blockquote>
-<p>本次活動的技術成份較重，無法完全理解內容也不用氣餒，「多聽、多問、多筆記」，未來碰到時再深入研究即可。</p>
-</blockquote>
-<p>總之，很幸運的獲得參加講座的機會，也讓我對於開源社群有更多的認識。</p>
-<p><img src="/../images/hack-.jpg" alt="圖片來源:Alpha Camp"></p>
-<p>來吧講重點了</p>
-<p>活動有三位講者，Singing、Ninja、Davy。三位都有個共通點：熱情，但他們表現的方式不太一樣。</p>
-<p>Singing 對於開源社群的社情：</p>
-<p>Singing 從組織架構的角度介紹台灣開源的社群，宣導一個觀念<strong>社群要能不斷運行，需要大家的合作</strong>，而參與活動或是參與開源專案，都是可以讓台灣開源社群不斷運作。</p>
-<p>對我而言是另外一個世界。因為之前對於程式相關社群認識停留在 AC 社群。假如有問題在學習平台詢問助教、Discord 詢問同學。沒有特別想到畢業後也可以有社群可以詢問技術與套件的問題。</p>
-<p>目前有鎖定幾個想要瞭解與參與的開源社群，待工作確認未來發展的技能樹輪廓，再決定是不是可以先從翻譯文件開始？順便挑戰一下自己的英文能力，可以同步增加自己對於工具的認識，以及參與社群活動累積人脈。</p>
-<p>Nijia 對於開源的熱情在於技術分享：</p>
-<p>Nijia 下班後會固定安排讀書時間，參與開源專案或獨技術文件，非常值得效法，透過熟悉專案可以讓自己更熟悉工具的應用，在會後的 Q &amp; A 剛好分進 Nijia 的組別，很幸運可以問問前輩究竟該如何開始第一個開源專案。Nijia 大大認為開始參與開源專案並不難，甚至可以從最小的 README 之類的文件開始。因此我想重點還是在於研究的耐心，畢竟要找到文件上的錯誤也是需要功力的。</p>
-<p>Davy 對於開源的熱情在於喜歡那項技術：</p>
-<p>Davy 分享參與開源專案最重要的是不要有壓力，而是帶著好玩、有趣的心態參與，不要因為參加而參加。我想這個 mindset 也很重要，因為只有在腦子放鬆的時候才會比較容易看到問題。</p>
-<p>以上三位講者用不同角度帶我進如開源世界，我想可能沒辦法<strong>馬上</strong>有立即的產值，但每天一點一滴累積，不論是技術實力、或是參與社群活動都可以慢慢累積經驗。<br>另外，在工具的應用面向上，我也開始從單純使用工具，到用不同的角度去觀察、瞭解與研究工具，進而發現問題。這樣心態上的調整，也是我覺得很有收穫的地方。</p>
-<p>期待我進入開源世界後的第二個分享文啦</p>
-<p>#Hacktoberfest一起踏入開源的世界<br>參與更多相關活動立即加入【 Developers Hub 開發者學習社群 】👉 <a target="_blank" rel="noopener" href="https://lihi2.cc/hvaBf">https://lihi2.cc/hvaBf</a></p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://kris3131.github.io/2022/11/05/2022-11-05-open-source/" data-id="clh4fbcg5000puow6fd393ht6" data-title="Open Source" class="article-share-link">Share</a>
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/thoughts/" rel="tag">thoughts</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-2022-11-02-concept_javascript" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2022/11/02/2022-11-02-concept_javascript/" class="article-date">
-  <time class="dt-published" datetime="2022-11-01T16:00:00.000Z" itemprop="datePublished">2022-11-02</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2022/11/02/2022-11-02-concept_javascript/">問題回顧(JavaScript)</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h3 id="Q-primitive-type-amp-object"><a href="#Q-primitive-type-amp-object" class="headerlink" title="Q: primitive type &amp; object"></a>Q: primitive type &amp; object</h3><p>最後一行程式碼的輸出結果是什麼？請解釋這個結果是怎麼來的？</p>
-<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> a = [ <span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span> ];</span><br><span class="line"><span class="keyword">var</span> b = a;</span><br><span class="line">a.<span class="title function_">push</span>(<span class="number">5</span>);</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(b)</span><br></pre></td></tr></table></figure>
-
-<h3 id="A"><a href="#A" class="headerlink" title="A"></a>A</h3><ol>
-<li>最後一行程式碼的輸出結果</li>
-</ol>
-<p><code>[1, 2, 3, 5]</code></p>
-<ol start="2">
-<li>請解釋這個結果是怎麼來的？<br>主要是基本型別(primitive type)和物件(object)保存資料方式不同(記憶體的儲存方式不同)，</li>
-</ol>
-<p>基本型別<br>保存資料的方式是：pass by value</p>
-<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> a = <span class="string">&#x27;hi&#x27;</span></span><br><span class="line"><span class="keyword">let</span> b = a</span><br><span class="line">a = <span class="string">&#x27;Hello, World&#x27;</span></span><br></pre></td></tr></table></figure>
-
-<p>第一行程式碼，hi assign 給變數 a ，就像一個叫做 a 的盒子，裡面放 ‘hi’ 的值。<br>a 再 assign 給 b ，就像另外新增了 b 的盒子裡面裝著 a 的值。<br>當重新賦值給 a 時不會改變 b 盒子內的值。<br>物件<br>保存資料的方式是：pass by Reference</p>
-<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> a = [ <span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span> ];</span><br><span class="line"><span class="keyword">var</span> b = a;</span><br><span class="line">a.<span class="title function_">push</span>(<span class="number">5</span>);</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(b)</span><br></pre></td></tr></table></figure>
-
-<p>當 a 把物件 assign 給 b ，指派的是參照位置(reference)，也就是 [1, 2, 3] 在記憶體的位置。<br>a 與 b 目前指向是同一個地方。<br>因此當 a 改變，b 也會隨著改變。</p>
-<h3 id="Q-Scope-amp-setTimeout"><a href="#Q-Scope-amp-setTimeout" class="headerlink" title="Q: Scope &amp; setTimeout"></a>Q: Scope &amp; setTimeout</h3><p>在以下程式碼中，console.log(i) 輸出結果是？請解釋這個輸出結果是怎麼來的。</p>
-<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span>(<span class="keyword">var</span> i = <span class="number">0</span>; i &lt; <span class="number">5</span>; i++)&#123;</span><br><span class="line">  <span class="built_in">setTimeout</span>(<span class="keyword">function</span>(<span class="params"></span>)&#123;</span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(i);</span><br><span class="line">  &#125;,<span class="number">1000</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>另外，如果想確保輸出結果如下圖，請問要如何修改程式？為什麼？</p>
-<blockquote>
-<p>0<br>1<br>2<br>3<br>4</p>
-</blockquote>
-<h1 id="A-1"><a href="#A-1" class="headerlink" title="A"></a>A</h1><ol>
-<li>console.log(i) 輸出結果是？</li>
-</ol>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">5</span><br><span class="line">5</span><br><span class="line">5</span><br><span class="line">5</span><br><span class="line">5</span><br></pre></td></tr></table></figure>
-
-<p>造成這個結果原因主要是：</p>
-<p><strong>var</strong><br><strong>非同步 setTimeout</strong></p>
-<p>變數看宣告的位置不同會有不同的作用範圍：全域、區域，而 var 不受限制。就算在區域中(block)中宣告，仍然會改變區塊外的變數，造成全域變數污染的狀況。<br>以題目來說非同步執行的特性，每一次的 setTimeout 都會將裡面的程式放進任務序列，要在 for 迴圈執行完畢後才執行 console.log(i)，此時的 var 已經執行到 5 ，因此在執行 setTimeout 的 callback 時在 console 顯示的值是 5。</p>
-<ol start="2">
-<li>如果想確保輸出結果如下圖，請問要如何修改程式？為什麼？<br>兩個方式，但比較建議使用第二種，將 var 改成 let<br>第一種，將 setTimeout 拿掉，直接執行 for 迴圈印出 console 內容。</li>
-</ol>
-<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span>(<span class="keyword">var</span> i = <span class="number">0</span>; i &lt; <span class="number">5</span>; i++)&#123;</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(i)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>第二種，將宣告變數的 var ，改成 let ，以避免變數污染。</p>
-<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span>(<span class="keyword">let</span> i = <span class="number">0</span>; i &lt; <span class="number">5</span>; i++)&#123;</span><br><span class="line"><span class="built_in">setTimeout</span>(<span class="keyword">function</span>(<span class="params"></span>)&#123;</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(i);</span><br><span class="line">&#125;,<span class="number">1000</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<h3 id="Q"><a href="#Q" class="headerlink" title="Q"></a>Q</h3><p>請問下方三行程式碼各自在做什麼？</p>
-<p><code>function Person()&#123;&#125;</code><br><code>var person = Person()</code><br><code>var person = new Person()</code></p>
-<h3 id="A-2"><a href="#A-2" class="headerlink" title="A"></a>A</h3><p><code>function Person() &#123; &#125;</code>，宣告叫 Person 的 function<br><code>var person = Person()</code>，宣告 person 的變數，將 Person() 執行後的結果指派給 person<br><code>var person = new Person()</code>，宣告 person 的變數，將 new Person() 建立的物件實體指派給 person</p>
-<h3 id="Q-this"><a href="#Q-this" class="headerlink" title="Q: this"></a>Q: this</h3><p>下列程式碼會在 console 輸出什麼？為什麼？</p>
-<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> myObject = &#123;</span><br><span class="line">  <span class="attr">foo</span>: <span class="string">&#x27;bar&#x27;</span>,</span><br><span class="line">  <span class="attr">func</span>: <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">    <span class="keyword">const</span> self = <span class="variable language_">this</span></span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;outer func: this.foo = &#x27;</span>, <span class="variable language_">this</span>.<span class="property">foo</span>)</span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;outer func: self.foo = &#x27;</span>, self.<span class="property">foo</span>);</span><br><span class="line">    (<span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">      <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;inner func: this.foo = &#x27;</span>, <span class="variable language_">this</span>.<span class="property">foo</span>)</span><br><span class="line">      <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;inner func: self.foo = &#x27;</span>, self.<span class="property">foo</span>)</span><br><span class="line">    &#125;())</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">myObject.<span class="title function_">func</span>()</span><br></pre></td></tr></table></figure>
-
-<h3 id="A-3"><a href="#A-3" class="headerlink" title="A"></a>A</h3><ol>
-<li>輸出結果</li>
-</ol>
-<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">outer <span class="attr">func</span>: <span class="variable language_">this</span>.<span class="property">foo</span> =  bar</span><br><span class="line">outer <span class="attr">func</span>: self.<span class="property">foo</span> =  bar</span><br><span class="line">inner <span class="attr">func</span>: <span class="variable language_">this</span>.<span class="property">foo</span> =  <span class="literal">undefined</span></span><br><span class="line">inner <span class="attr">func</span>: self.<span class="property">foo</span> =  bar</span><br></pre></td></tr></table></figure>
-
-<ol start="2">
-<li>為什麼<br>this 代表『誰呼叫這個函式』，<br>而這個『誰』是怎麼來的？依照不同的綁定(binding)的方式，<br><code>outer func: this.foo = bar</code><br>依題目為隱式綁定(implicit binding)，this 所指的是 myObject 的物件，因此可以看成 <code>myObject.foo = bar</code>。<br><code>outer func: self.foo = bar</code><br>依題目， this 指派給 self 變數，因此 self 也指向 myObject ，可以看成<code>myObject.foo = bar</code>。<br><code>inner func: this.foo = undefined</code><br>依題目為預設綁定，與前兩個情況不同的地方在於，this 都可以清楚的指到 myObject 物件，但依題目的情況， this 無法指到物件，因此 JavaScript 會直接綁定在 window 上成為全域物件。<br>而 window 沒有 foo 的變數，因此出現 undefined<br><code>inner func: self.foo = bar</code><br>第二個 function 中沒有 self 的變數，就會往外找。<br>在第一個 function 中找到 self 的變數，<code>const self = this， this = myObject</code> ，因此可以看成 myObject.foo &#x3D; bar</li>
-</ol>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://kris3131.github.io/2022/11/02/2022-11-02-concept_javascript/" data-id="clh4fbcg4000nuow62lxibq38" data-title="問題回顧(JavaScript)" class="article-share-link">Share</a>
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/concept/" rel="tag">concept</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-2022-11-02-concept" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2022/11/02/2022-11-02-concept/" class="article-date">
-  <time class="dt-published" datetime="2022-11-01T16:00:00.000Z" itemprop="datePublished">2022-11-02</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2022/11/02/2022-11-02-concept/">問題回顧(HTML/CSS)</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h3 id="Q"><a href="#Q" class="headerlink" title="Q"></a>Q</h3><p>要在 HTML 檔案中使用<code>&lt;script&gt;</code> 標籤載入 JavaScript 檔案時，一個常見的作法是「把 <code>&lt;script&gt; </code>標籤放在 <code>&lt;body&gt;</code> 的最底部 (也就是 <code>&lt;/body&gt; </code>前)」。請問：</p>
-<ol>
-<li>這樣做的話，在瀏覽器渲染流程中，會在什麼時機點載入到 JavaScript 程式碼？為什麼需要這樣做？</li>
-<li>如果我們想要「在 DOM 生成的同時，一併載入 JavaScript」，針對 script 標籤還有什麼其他的處理作法？</li>
-</ol>
-<h3 id="A"><a href="#A" class="headerlink" title="A"></a>A</h3><ol>
-<li><p>瀏覽器渲染流程中，會在什麼時機點載入到 JavaScript 程式碼？<br>JavaScript 無法直接操作 HTML 。<br>瀏覽器渲染(render)畫面，會由上到下解析 HTML 轉成 JavaScript 可以操作的物件模型 DOM<br>JavaScript 透過 DOM API 的方式完整操作 HTML 的內容<br>將 <code>&lt;script&gt;</code> 放置在 <code>&lt;body&gt;</code> 最底部的主要原因是：確保 HTML DOM 已經完全被解析。<br>若沒有放是在<code>&lt;body&gt;</code>最底部，當瀏覽器碰到 <code>&lt;script&gt;</code> 會暫停解析 DOM ，先下載與執行 <code>&lt;script&gt;</code> ，造成：<br>等待下載 <code>&lt;script&gt; </code>的時間，網頁繪製暫停，會造成頁面空白，影響使用者體驗<br>DOM 沒有解析完成，卻已經執行 script 中需要操作的 HTML 元素</p>
-</li>
-<li><p>「在 DOM 生成的同時，一併載入 JavaScript」，針對 script 標籤還有什麼其他的處理作法？<br>defer<br>async<br>與傳統 <code>&lt;script&gt;</code> 放置在 <code>&lt;/body&gt;</code> 不同的的是：<br>兩種做法都是在 HTML 解析成 DOM 的過程中進行下載，不會造成網頁繪製過程暫停<br>defer 與 async 不同的是在多個 script 檔案的順序：</p>
-</li>
-</ol>
-<p>不論下載進度如何，defer 可以確保執行順序，例如</p>
-<figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">script</span> <span class="attr">src</span>=<span class="string">&quot;app1.js&quot;</span> <span class="attr">defer</span>&gt;</span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br></pre></td></tr></table></figure>
-
-<figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">script</span> <span class="attr">src</span>=<span class="string">&quot;app2.js&quot;</span> <span class="attr">defer</span>&gt;</span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br></pre></td></tr></table></figure>
-
-<p>執行順序由上至下，app1.js &gt; app2.js<br>async 則是依照下載速度，先下載完的 script 先執行。<br>使用情境上：defer 適用於 script 兼有相依性，async 則相反。</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://kris3131.github.io/2022/11/02/2022-11-02-concept/" data-id="clh4fbcg6000ruow60rgsed52" data-title="問題回顧(HTML/CSS)" class="article-share-link">Share</a>
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/concept/" rel="tag">concept</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-2022-10-20-AC-S3" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2022/10/20/2022-10-20-AC-S3/" class="article-date">
-  <time class="dt-published" datetime="2022-10-19T16:00:00.000Z" itemprop="datePublished">2022-10-20</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2022/10/20/2022-10-20-AC-S3/">回顧 - 原來已經走了那麼遠了</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p><img src="/../images/IMG_9783.JPG" alt="road trip"></p>
-<p>雖然說結業，但我不敢說畢業了，因為總是有還不瞭解的技術、不熟悉的領域，更多需要學的技能。相信不論在哪個產業或領域，都會有一樣的焦慮。<br>謝謝一路上批改作業與提供指點的老師們，尤其是學期三 Sean 老師，讓我可以再回頭檢視自己的觀念是否正確，跟重新思考問題的本質。謝謝老師們:)</p>
-<p>這篇文章主要會記錄為什麼選擇踏上不同的道路，在這條道路上學習到哪些事，以及下一步的規劃。</p>
-<h2 id="為什麼要轉換跑道"><a href="#為什麼要轉換跑道" class="headerlink" title="為什麼要轉換跑道"></a>為什麼要轉換跑道</h2><p>知道在行銷領域中的人才的迭代性很高，所以想成為不容易被取代的角色。為什麼不在原本的產業？當然也是一條路，留在原本的產業，在一定的基礎與經驗下，也是可以站穩腳步，繼續往下前進。但有些產業會受限工作地點，某些地方的工作機會比較多，這樣的區域限制成為我想要轉換跑道的主因。</p>
-<h2 id="為什麼選擇軟體工程師？"><a href="#為什麼選擇軟體工程師？" class="headerlink" title="為什麼選擇軟體工程師？"></a>為什麼選擇軟體工程師？</h2><p>隔行如隔山，跨領域是個嘗試。嘗試的起心動念是因為待在媒體產業，看到新技術的推進，知道沒有一個厚實的技術底，很可能再十年，就不會有我的位置。所以程式設計成為我的技能目標。</p>
-<h2 id="這條路上所見所學"><a href="#這條路上所見所學" class="headerlink" title="這條路上所見所學"></a>這條路上所見所學</h2><h3 id="程式設計入門"><a href="#程式設計入門" class="headerlink" title="程式設計入門"></a>程式設計入門</h3><ul>
-<li>JavaScript : 從程式語言的基礎開始，什麼是變數？資料型別？運算子？程式的控制流程？運算思維？</li>
-<li>HTML : 架構網頁</li>
-<li>CSS : 美化網頁外觀</li>
-</ul>
-<h3 id="網頁開發"><a href="#網頁開發" class="headerlink" title="網頁開發"></a>網頁開發</h3><ul>
-<li>AJAX 串接第三方 API</li>
-<li>使用 Node.js 製作完整產品</li>
-<li>資料設計與資料庫：使用 NoSQL 與 MongoDB</li>
-<li>web app 操作原理，包括 HTTP、網域、RESTful API、MVC 設計核心概念。</li>
-<li>git 版控</li>
-</ul>
-<h3 id="軟體工程師"><a href="#軟體工程師" class="headerlink" title="軟體工程師"></a>軟體工程師</h3><ul>
-<li>登入系統</li>
-<li>JavaScript Promise 與 async&#x2F;await</li>
-<li>SQL 與資料庫設計</li>
-<li>Express.js + MySQL 專案</li>
-<li>多人協作 (Tweets 專案)</li>
-</ul>
-<h2 id="結業了，然後呢？"><a href="#結業了，然後呢？" class="headerlink" title="結業了，然後呢？"></a>結業了，然後呢？</h2><p>雖然結業了，但刀沒有上油容易生鏽，理論學再多也是空談(什麼老派比喻)，就直接實作吧， Get hands dirty!</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://kris3131.github.io/2022/10/20/2022-10-20-AC-S3/" data-id="clh4fbcg1000juow6bvxu9tme" data-title="回顧 - 原來已經走了那麼遠了" class="article-share-link">Share</a>
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/thoughts/" rel="tag">thoughts</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-
-
-  <nav id="page-nav">
-    
-    <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="extend next" rel="next" href="/page/2/">下一頁 &raquo;</a>
-  </nav>
-
+<a class="skip" href="#main"><span class="z" lang="zh-Hant">跳到內容</span><span class="e" lang="en">Skip to content</span></a>
+<header class="nav"><nav class="wrap" data-aria-zh="主選單" data-aria-en="Main">
+<a class="me" href="index.html">Kris</a>
+<a href="index.html#works"><span class="z" lang="zh-Hant">作品</span><span class="e" lang="en">Work</span></a>
+<a href="blog.html"><span class="z" lang="zh-Hant">文章</span><span class="e" lang="en">Blog</span></a>
+<a href="resume.html"><span class="z" lang="zh-Hant">履歷</span><span class="e" lang="en">Résumé</span></a>
+<button class="lang" id="lang" type="button">English</button>
+</nav></header>
+<main id="main">
+
+<section class="hero"><div id="pile" aria-hidden="true"></div><div class="wrap txt">
+<h1><span class="z" lang="zh-Hant"><span class="k">我是 Kris，</span><span class="k">調查動物案件，</span><span class="k">也寫程式把雜事收走</span></span><span class="e" lang="en">I’m Kris. I investigate animal welfare cases and build tools that clear the busywork</span></h1>
+<p class="lead"><span class="z" lang="zh-Hant">一個案件，要在五個系統之間重複填寫。這些表單，就是調查員每天要處理的雜事。</span><span class="e" lang="en">One case means retyping the same facts across five systems. These slips are an investigator’s daily busywork.</span></p>
+<button class="btn" id="tidy" type="button" aria-pressed="false"><span class="z" lang="zh-Hant">把雜事收走</span><span class="e" lang="en">Clear the busywork</span></button>
+</div></section>
+<section class="band"><div class="wrap about">
+<img src="assets/img/kris.jpg" width="600" height="800" alt="Kris">
+<div><h2><span class="z" lang="zh-Hant"><span class="k">做行銷、寫程式，</span><span class="k">現在在第一線調查</span></span><span class="e" lang="en">Marketing, then software, now field investigation</span></h2>
+<p class="lead"><span class="z" lang="zh-Hant">我在台灣防止虐待動物協會擔任動物保護調查員。之前是後端工程師，做過線上叫車系統 yoxi；更早在做行銷。</span><span class="e" lang="en">I’m an animal protection investigator at Taiwan SPCA. Before this I was a back-end engineer on yoxi, a ride-hailing service, and before that I worked in marketing.</span></p>
+<p><span class="z" lang="zh-Hant">因為自己就在現場，我知道哪些步驟需要人判斷，哪些只是把同一筆資料再抄一次。後面那種，我就想辦法讓它消失。我想把這個做法帶給更多非營利組織。</span><span class="e" lang="en">Working in the field shows me which steps need judgement and which only copy the same facts again. I try to make the second kind disappear, and I’d like to do that for more nonprofits.</span></p>
+<a class="btn plain" href="resume.html"><span class="z" lang="zh-Hant">看履歷</span><span class="e" lang="en">Read my résumé</span></a></div>
+</div></section>
+<div id="works">
+<section class="band wb"><div class="wrap two">
+<div><h3><span class="z" lang="zh-Hant"><span class="k">調查工作台：</span><span class="k">雜事怎麼吃掉</span><span class="k">調查員的時間</span></span><span class="e" lang="en">The investigation workbench: how busywork eats an investigator’s time</span></h3>
+<p class="lead"><span class="z" lang="zh-Hant">同一個案號，要在五個地方各寫一次。我把部門的標準流程拆開，分出「要判斷的」和「只是搬資料的」，再用工作台、SKILL 和發文 SKILL 分別處理。</span><span class="e" lang="en">The same case number gets written in five places. I took the team’s procedures apart, separated judgement from data-moving, and built a workbench, AI skills and a writing skill to handle the rest.</span></p>
+<p><span class="z" lang="zh-Hant">裡面有四個可以動手玩的示範。</span><span class="e" lang="en">There are four demos you can play with.</span></p>
+<a class="btn" href="workbench.html"><span class="z" lang="zh-Hant">看問題解析與解法</span><span class="e" lang="en">See the problem and the fix</span></a></div>
+<div class="wins" aria-hidden="true"><div class="win" style="--i:0"><strong><span class="z" lang="zh-Hant">調查系統</span><span class="e" lang="en">Case system</span></strong><span class="f"><span class="z" lang="zh-Hant">案號</span><span class="e" lang="en">Case no.</span><mark>DEMO-07</mark></span></div><div class="win" style="--i:1"><strong><span class="z" lang="zh-Hant">Google 雲端硬碟</span><span class="e" lang="en">Google Drive</span></strong><span class="f"><span class="z" lang="zh-Hant">案號</span><span class="e" lang="en">Case no.</span><mark>DEMO-07</mark></span></div><div class="win" style="--i:2"><strong><span class="z" lang="zh-Hant">行事曆</span><span class="e" lang="en">Calendar</span></strong><span class="f"><span class="z" lang="zh-Hant">案號</span><span class="e" lang="en">Case no.</span><mark>DEMO-07</mark></span></div><div class="win" style="--i:3"><strong><span class="z" lang="zh-Hant">Notion</span><span class="e" lang="en">Notion</span></strong><span class="f"><span class="z" lang="zh-Hant">案號</span><span class="e" lang="en">Case no.</span><mark>DEMO-07</mark></span></div><div class="win" style="--i:4"><strong><span class="z" lang="zh-Hant">Slack</span><span class="e" lang="en">Slack</span></strong><span class="f"><span class="z" lang="zh-Hant">案號</span><span class="e" lang="en">Case no.</span><mark>DEMO-07</mark></span></div></div>
+</div></section>
+<section class="band hd"><div class="wrap two">
+<div><h3><span class="z" lang="zh-Hant"><span class="k">HappyDoggy：</span><span class="k">學會看懂一隻狗的遊戲</span></span><span class="e" lang="en">HappyDoggy: a game about learning to read a dog</span></h3>
+<p class="lead"><span class="z" lang="zh-Hant">《幸福小狗與快樂人類》是我正在開發的像素風遊戲。沒有戰鬥，玩家要做的是看懂狗的訊號，然後尊重牠。</span><span class="e" lang="en">“Happy Dogs, Happy Humans” is a pixel-art game I’m developing. There is no combat. You learn a dog’s signals, then respect them.</span></p>
+<p><span class="z" lang="zh-Hant">點一下狗，看牠的反應。</span><span class="e" lang="en">Click the dog and see what it does.</span></p>
+<a class="btn" href="happy-doggy.html"><span class="z" lang="zh-Hant">摸摸看，看牠什麼時候說不</span><span class="e" lang="en">Pet the dog and spot when it says no</span></a></div>
+<button class="dog" id="dog" type="button" data-aria-zh="點狗，牠會轉頭" data-aria-en="Click the dog and it turns its head"><img class="px" src="assets/img/dog-enjoying-01.png" width="140" height="136" alt=""></button>
+</div>
+<div class="walk" aria-hidden="true"><img class="px" src="assets/img/map-walk-01.png" alt=""><img class="px" src="assets/img/map-walk-02.png" alt=""></div>
+<div class="walk b" aria-hidden="true"><img class="px" src="assets/img/map-walk-01.png" alt=""><img class="px" src="assets/img/map-walk-02.png" alt=""></div>
 </section>
-        
-          <aside id="sidebar">
-  
-    
+<section class="band off"><div class="wrap two">
+<div><h2><span class="z" lang="zh-Hant">AI 辦公室</span><span class="e" lang="en">The AI office</span></h2>
+<p class="lead" style="margin-top:20px"><span class="z" lang="zh-Hant">我同時用好幾個 AI 工具，所以畫了一間像素辦公室，一眼看出誰在忙、誰在等我、額度剩多少。沒事的會去茶水間或電動室。</span><span class="e" lang="en">I run several AI tools at once, so I drew them a pixel office. One look tells me who is busy, who is waiting for me and how much quota is left. Idle ones wander to the tea room or the arcade.</span></p>
+<p class="note"><span class="z" lang="zh-Hant">正式版只在我的電腦上跑。這裡是展示，角色隨機走動，不是即時狀態。</span><span class="e" lang="en">The real one runs only on my computer. Here the characters move at random and show no live status.</span></p>
+<div class="seasons" id="seasons"><button type="button" data-s="spring"><span class="z" lang="zh-Hant">春</span><span class="e" lang="en">Spring</span></button><button type="button" data-s="summer"><span class="z" lang="zh-Hant">夏</span><span class="e" lang="en">Summer</span></button><button type="button" data-s="autumn"><span class="z" lang="zh-Hant">秋</span><span class="e" lang="en">Autumn</span></button><button type="button" data-s="winter"><span class="z" lang="zh-Hant">冬</span><span class="e" lang="en">Winter</span></button></div></div>
+<div class="office" id="office" role="img" data-aria-zh="像素風辦公室地圖" data-aria-en="Pixel-art office map"><img class="px" data-s="spring" src="assets/img/office-spring.png" alt=""><img class="px" data-s="summer" src="assets/img/office-summer.png" alt=""><img class="px" data-s="autumn" src="assets/img/office-autumn.png" alt=""><img class="px" data-s="winter" src="assets/img/office-winter.png" alt=""></div>
+</div></section>
+<section class="band"><div class="wrap two">
+<div class="fan"><img src="assets/img/ig-editorial.png" width="640" height="800" alt=""><img src="assets/img/ig-pop.png" width="640" height="800" alt=""><img src="assets/img/ig-cute.png" width="640" height="800" alt=""></div>
+<div><h2><span class="z" lang="zh-Hant">IG 字卡產生器</span><span class="e" lang="en">Instagram card maker</span></h2>
+<p class="lead" style="margin-top:20px"><span class="z" lang="zh-Hant">貼上文案，自動分頁、排版、斷行，輸出整組輪播圖和動畫。同一篇文章可以換成不同版型。</span><span class="e" lang="en">Paste the text and it splits pages, sets the type, breaks the lines and exports a full carousel plus a video. One article, several looks.</span></p></div>
+</div></section>
+<section class="band yel"><div class="wrap"><h2><span class="z" lang="zh-Hant">其他小專案</span><span class="e" lang="en">Smaller projects</span></h2><ul class="list"><li><h3><span class="z" lang="zh-Hant">美濃狗園救援募款頁</span><span class="e" lang="en">Meinong dog rescue page</span></h3><div><p><span class="z" lang="zh-Hant">替協會做的募款頁，把案件時程、動物安置、募款用途和常見問題放在同一頁。</span><span class="e" lang="en">A fundraising page I built for the association: timeline, where the animals went, what the money was for, and common questions.</span></p><p class="note"><span class="z" lang="zh-Hant">已上線，募款已結束。<a href="https://www.spca.org.tw/post/meinong_dog_rescue">看頁面</a></span><span class="e" lang="en">Live; the campaign has closed. <a href="https://www.spca.org.tw/post/meinong_dog_rescue">See the page</a></span></p></div></li><li><h3><span class="z" lang="zh-Hant">語音輸入</span><span class="e" lang="en">Voice input</span></h3><div><p><span class="z" lang="zh-Hant">按一下開始說話，自動轉成文字、整理成通順的繁體中文，再放進剪貼簿。</span><span class="e" lang="en">Press once and talk. It transcribes, tidies the text into clean Traditional Chinese and puts it on the clipboard.</span></p><p class="note"><span class="z" lang="zh-Hant">自己在用的小程式</span><span class="e" lang="en">A small tool for my own use</span></p></div></li><li><h3><span class="z" lang="zh-Hant">報價管家</span><span class="e" lang="en">Quote manager</span></h3><div><p><span class="z" lang="zh-Hant">管理客戶、報價單、訂單和待辦，可以列印、匯入匯出 Excel，管理者和客戶看到的內容不同。</span><span class="e" lang="en">Handles clients, quotes, orders and to-dos, with printing, Excel import and export, and separate views for admin and client.</span></p><p class="note"><span class="z" lang="zh-Hant">個人專案</span><span class="e" lang="en">Personal project</span></p></div></li><li><h3><span class="z" lang="zh-Hant">影片剪輯工具</span><span class="e" lang="en">Video cutter</span></h3><div><p><span class="z" lang="zh-Hant">自動剪掉停頓、上繁體中文字幕，再依剪輯計畫輸出精華版。</span><span class="e" lang="en">Cuts the silences, adds Traditional Chinese subtitles and exports a highlight reel from a plan.</span></p><p class="note"><span class="z" lang="zh-Hant">自己在用的小程式</span><span class="e" lang="en">A small tool for my own use</span></p></div></li><li><h3><span class="z" lang="zh-Hant">社群觀測室</span><span class="e" lang="en">Social post library</span></h3><div><p><span class="z" lang="zh-Hant">收集公開貼文、分類不同風格的帳號，寫貼文前先看別人怎麼開場。</span><span class="e" lang="en">Collects public posts and sorts accounts by style, so I can study openings before writing.</span></p><p class="note"><span class="z" lang="zh-Hant">在自己電腦上跑</span><span class="e" lang="en">Runs on my own computer</span></p></div></li><li><h3><span class="z" lang="zh-Hant">聖誕交換禮物抽籤</span><span class="e" lang="en">Christmas gift draw</span></h3><div><p><span class="z" lang="zh-Hant">給朋友聚會用的報名和注音抽籤網站。</span><span class="e" lang="en">A sign-up and draw site for a gift exchange with friends, played with Zhuyin symbols.</span></p><p class="note"><span class="z" lang="zh-Hant">只給朋友用，所以不放連結</span><span class="e" lang="en">Made for friends, so no public link</span></p></div></li></ul></div></section>
+</div>
+<section class="band"><div class="wrap"><h2><span class="z" lang="zh-Hant">文章</span><span class="e" lang="en">Writing</span></h2><ul class="posts">
+<li><a href="posts/auto-dispatch.html"><span class="z" lang="zh-Hant">自動派案做好之後，我把它停掉了</span><span class="e" lang="en">I built automatic case assignment, then switched it off</span><small><span class="z" lang="zh-Hant">照片讀不完、影片只抽幾格，等於沒看完證據就做判斷。</span><span class="e" lang="en">It couldn’t finish the photos and only sampled the videos, so it was judging without seeing the evidence.</span></small></a></li>
+<li><a href="posts/first-screen.html"><span class="z" lang="zh-Hant">第一次看到自己的遊戲畫面，整個跑版</span><span class="e" lang="en">The first time I saw my game, the layout was broken</span><small><span class="z" lang="zh-Hant">中文字衝出畫面、兩邊留黑邊，還有花了好幾版才發現手不是重點。</span><span class="e" lang="en">Text ran off the screen, black bars filled the sides, and it took several versions to learn the hand didn’t matter.</span></small></a></li>
+</ul><a class="btn plain" href="blog.html"><span class="z" lang="zh-Hant">看所有文章</span><span class="e" lang="en">All posts</span></a></div></section>
 
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">標籤</h3>
-    <div class="widget">
-      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/Data-Base/" rel="tag">Data-Base</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Git/" rel="tag">Git</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/HTML/" rel="tag">HTML</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/JavaScript/" rel="tag">JavaScript</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Node-js/" rel="tag">Node.js</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/concept/" rel="tag">concept</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/error-message/" rel="tag">error-message</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/projects/" rel="tag">projects</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/text-editor/" rel="tag">text-editor</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/though/" rel="tag">though</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/thoughts/" rel="tag">thoughts</a></li></ul>
-    </div>
-  </div>
-
-
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">標籤雲</h3>
-    <div class="widget tagcloud">
-      <a href="/tags/Data-Base/" style="font-size: 13.33px;">Data-Base</a> <a href="/tags/Git/" style="font-size: 10px;">Git</a> <a href="/tags/HTML/" style="font-size: 10px;">HTML</a> <a href="/tags/JavaScript/" style="font-size: 10px;">JavaScript</a> <a href="/tags/Node-js/" style="font-size: 10px;">Node.js</a> <a href="/tags/concept/" style="font-size: 20px;">concept</a> <a href="/tags/error-message/" style="font-size: 10px;">error-message</a> <a href="/tags/projects/" style="font-size: 16.67px;">projects</a> <a href="/tags/text-editor/" style="font-size: 10px;">text-editor</a> <a href="/tags/though/" style="font-size: 10px;">though</a> <a href="/tags/thoughts/" style="font-size: 20px;">thoughts</a>
-    </div>
-  </div>
-
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">彙整</h3>
-    <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/05/">五月 2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/03/">三月 2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/01/">一月 2023</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/11/">十一月 2022</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/10/">十月 2022</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/09/">九月 2022</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/08/">八月 2022</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/06/">六月 2022</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/04/">四月 2022</a></li></ul>
-    </div>
-  </div>
-
-
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">最新文章</h3>
-    <div class="widget">
-      <ul>
-        
-          <li>
-            <a href="/2023/05/01/2023-05-01-become_software_engineer_for_three_month/">轉職的職涯規劃：你只是 entry level 別想太多</a>
-          </li>
-        
-          <li>
-            <a href="/2023/03/19/2023-03-19-setUpMssqul/">Set up MSSQL in Node.js</a>
-          </li>
-        
-          <li>
-            <a href="/2023/01/11/2023-01-11-changeCareerPath/">跳痛 - 轉職工程師不容易</a>
-          </li>
-        
-          <li>
-            <a href="/2022/11/21/2022-11-21-RunningSumof1dArray/">LeetCode - Running Sum Of 1d Array</a>
-          </li>
-        
-          <li>
-            <a href="/2022/11/07/2022-11-07-install-vim/">Vim, 隨時補充</a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-
-  
-</aside>
-        
-      </div>
-      <footer id="footer">
-  
-  <div class="outer">
-    <div id="footer-info" class="inner">
-      
-      &copy; 2023 Kris<br>
-      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
-    </div>
-  </div>
-</footer>
-
-    </div>
-    <nav id="mobile-nav">
-  
-    <a href="/" class="mobile-nav-link">Home</a>
-  
-    <a href="/archives" class="mobile-nav-link">Archives</a>
-  
-</nav>
-    
-
-
-<script src="/js/jquery-3.4.1.min.js"></script>
-
-
-
-  
-<script src="/fancybox/jquery.fancybox.min.js"></script>
-
-
-
-
-<script src="/js/script.js"></script>
-
-
-
-
-
-  </div>
+</main>
+<footer class="foot" id="contact"><div class="wrap">
+<h2><span class="z" lang="zh-Hant"><span class="k">有事想一起做，</span><span class="k">寫信給我</span></span><span class="e" lang="en">Want to build something? Write to me</span></h2>
+<a class="mail" href="mailto:krischiang0301@gmail.com">krischiang0301@gmail.com</a>
+<div class="links"><a href="https://github.com/Kris3131">GitHub</a><a href="resume.html"><span class="z" lang="zh-Hant">履歷</span><span class="e" lang="en">Résumé</span></a><a href="blog.html"><span class="z" lang="zh-Hant">文章</span><span class="e" lang="en">Blog</span></a></div>
+<p class="note"><span class="z" lang="zh-Hant">這是我的個人網站，不代表任何任職單位。網站裡的案件示範都是假資料。</span><span class="e" lang="en">This is my personal site and does not speak for any employer. Every case shown in the demos is made up.</span></p>
+</div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/matter.min.js"></script>
+<script src="assets/hero.js"></script>
+<script>
+{ // 狗：點一下轉頭
+  const img = document.querySelector('#dog img'), f = n => { img.src = `assets/img/dog-${n}.png`; };
+  ['turning-away-01', 'relaxed-after-stop-01'].forEach(n => { new Image().src = `assets/img/dog-${n}.png`; });
+  let t; document.getElementById('dog').addEventListener('click', () => { clearTimeout(t); f('turning-away-01'); t = setTimeout(() => { f('relaxed-after-stop-01'); t = setTimeout(() => f('enjoying-01'), 1400); }, 1500); });
+}
+{ // 地上散步的狗：兩格交替
+  const w = [...document.querySelectorAll('.walk')]; let k = 0;
+  if (!calm) setInterval(() => { k ^= 1; w.forEach(d => [...d.children].forEach((im, i) => { im.style.display = i === k ? 'block' : 'none'; })); }, 260);
+  else w.forEach((d, i) => { d.style.left = 20 + i * 45 + '%'; });
+}
+{ // AI 辦公室
+  const o = document.getElementById('office'), bs = [...document.querySelectorAll('#seasons button')];
+  const pick = s => { o.querySelectorAll('img').forEach(i => i.classList.toggle('on', i.dataset.s === s)); bs.forEach(b => b.setAttribute('aria-pressed', b.dataset.s === s)); };
+  bs.forEach(b => b.addEventListener('click', () => pick(b.dataset.s)));
+  const m = new Date().getMonth(); pick(m < 2 || m === 11 ? 'winter' : m < 5 ? 'spring' : m < 8 ? 'summer' : 'autumn');
+  // 站位用格子座標（地圖 52 x 46 格），取自原本的辦公室地圖
+  const seats = [6, 11, 16, 21, 28, 33, 38, 43].flatMap(c => [[c, 10], [c, 16]]), lounge = [[4, 29], [8, 31], [10, 35], [16, 33], [20, 33], [24, 37], [28, 33], [30, 37], [38, 31], [42, 35], [44, 31], [38, 39]];
+  const people = [...Array(16)].map((_, i) => { const d = document.createElement('i'); d.className = 'who'; d.style.backgroundPositionX = i / 15 * 100 + '%'; o.append(d); return d; });
+  const spots = people.map((_, i) => i % 3 ? seats[i] : lounge[i % lounge.length]);
+  const put = i => { people[i].style.left = spots[i][0] / 52 * 100 + '%'; people[i].style.top = spots[i][1] / 46 * 100 + '%'; };
+  people.forEach((_, i) => put(i));
+  if (!calm) setInterval(() => {
+    if (document.hidden) return;
+    const i = Math.floor(Math.random() * 16), free = lounge.filter(s => !spots.includes(s));
+    spots[i] = seats.includes(spots[i]) && free.length ? free[Math.floor(Math.random() * free.length)] : seats[i];
+    put(i);
+  }, 1600);
+}
+</script>
 </body>
 </html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh" data-title-en="HappyDoggy | Kris">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HappyDoggy 幸福小狗與快樂人類｜Kris</title>
+<meta name="description" content="一款學會看懂狗狗訊號的像素風遊戲，可以在網頁上試摸。">
+<meta property="og:title" content="HappyDoggy 幸福小狗與快樂人類｜Kris">
+<meta property="og:description" content="一款學會看懂狗狗訊號的像素風遊戲，可以在網頁上試摸。">
+<meta property="og:type" content="website">
+<script>try{var l=localStorage.getItem('lang')}catch(e){}document.documentElement.dataset.lang=l||(/^zh/i.test(navigator.language)?'zh':'en')</script>
+<link rel="icon" href="assets/img/map-idle-01.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@900&family=Noto+Sans+TC:wght@400;700&family=Noto+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+body{--g:#8ed66f}.top{background:var(--g)}
+.pet{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#dde4d6;border:4px solid #4a2d1c;border-radius:6px;overflow:hidden;cursor:pointer;width:100%;display:block;padding:0;aspect-ratio:4/3.2}
+.pet .d{position:absolute;left:50%;bottom:2%;width:78%;margin-left:-39%;transition:opacity .35s;pointer-events:none}
+.pet .w{position:absolute;bottom:6%;left:40%;width:22%;display:none;pointer-events:none}
+.pet.gone .d{opacity:0}.pet.gone .w{display:block;transform:translateX(-300%);transition:transform 2.2s linear}
+.pet .hand{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:#fff;border:4px solid #4a2d1c;pointer-events:none;opacity:0}.pet.hold .hand{opacity:1}
+.say{background:#f3dcc0;border:4px solid #4a2d1c;border-radius:6px;padding:16px 20px;margin-top:12px;min-height:6.6em;font-weight:700;line-height:1.6}.say p{margin:0}
+.dev{background:#f3dcc0}
+.cmp{position:relative;width:100%;max-width:420px;margin-inline:auto;aspect-ratio:9/16;border:4px solid #4a2d1c;border-radius:6px;overflow:hidden;background:#4a2d1c}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}.cmp img:nth-child(n+2){clip-path:inset(0 0 0 var(--x,100%));transition:clip-path .7s cubic-bezier(.3,.8,.3,1)}
+.vers{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}.shots figure{margin:0}.shots img{border:4px solid #4a2d1c;border-radius:6px;width:100%}.shots figure:first-child{grid-column:1/-1}.shots figcaption{margin-top:8px}
+@media(max-width:700px){.shots{grid-template-columns:minmax(0,1fr)}}
+.rules{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}.rules h3{margin-bottom:6px}@media(max-width:700px){.rules{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span class="z" lang="zh-Hant">跳到內容</span><span class="e" lang="en">Skip to content</span></a>
+<header class="nav"><nav class="wrap" data-aria-zh="主選單" data-aria-en="Main">
+<a class="me" href="index.html">Kris</a>
+<a href="index.html#works" aria-current=true><span class="z" lang="zh-Hant">作品</span><span class="e" lang="en">Work</span></a>
+<a href="blog.html"><span class="z" lang="zh-Hant">文章</span><span class="e" lang="en">Blog</span></a>
+<a href="resume.html"><span class="z" lang="zh-Hant">履歷</span><span class="e" lang="en">Résumé</span></a>
+<button class="lang" id="lang" type="button">English</button>
+</nav></header>
+<main id="main">
+
+<section class="top"><div class="wrap two" style="align-items:center">
+<div><h1><span class="z" lang="zh-Hant"><span class="k">摸摸牠，</span><span class="k">看牠什麼時候說不</span></span><span class="e" lang="en">Pet the dog. Spot when it says no</span></h1>
+<p class="lead"><span class="z" lang="zh-Hant">按住狗狗開始摸，覺得牠不想了就放開。沒有提示，也沒有倒數。</span><span class="e" lang="en">Press and hold to pet. Let go when you think it has had enough. There’s no hint and no countdown.</span></p>
+<p><span class="z" lang="zh-Hant">這是為網站做的小示範，來自我正在開發的遊戲《幸福小狗與快樂人類》（HappyDoggy）。正式遊戲還沒上架。</span><span class="e" lang="en">This is a small demo made for this site, from a game I’m developing: HappyDoggy, “Happy Dogs, Happy Humans”. The full game isn’t out yet.</span></p></div>
+<div><button class="pet" id="pet" type="button" data-aria-zh="按住摸狗，放開停手。鍵盤可按住空白鍵" data-aria-en="Hold to pet the dog, release to stop. Hold Space on a keyboard">
+<img class="d px" id="d" src="assets/img/dog-enjoying-01.png" alt="" draggable="false"><img class="w px" src="assets/img/map-walk-01.png" alt=""><span class="hand" id="hand"></span></button>
+<div class="say" role="status"><p id="say"></p></div></div></div></section>
+<section class="band"><div class="wrap"><h2><span class="z" lang="zh-Hant"><span class="k">沒有戰鬥，</span><span class="k">目標是看懂一隻狗</span></span><span class="e" lang="en">No combat. The goal is to understand a dog</span></h2>
+<p class="lead" style="margin-top:20px"><span class="z" lang="zh-Hant">玩家到收容所認識一隻狗，帶牠回家，等牠自己靠近，再學著讀牠的身體。我想做的是玩完之後，看到真的狗也會多看一眼。</span><span class="e" lang="en">You meet a dog at a shelter, bring it home, wait for it to come to you, and learn to read its body. I hope players will look twice at the next real dog they meet.</span></p>
+<div class="shots"><figure><img src="assets/img/game-shelter.png" width="1200" height="554" alt=""><figcaption><span class="z" lang="zh-Hant">在收容所，有的狗在走動，有的在休息</span><span class="e" lang="en">At the shelter, some dogs wander and some rest</span></figcaption></figure>
+<figure><img src="assets/img/game-home.png" width="1200" height="554" alt=""><figcaption><span class="z" lang="zh-Hant">回到家，等牠自己走過來</span><span class="e" lang="en">At home, wait for it to walk over</span></figcaption></figure>
+<figure><img src="assets/img/game-title.png" width="844" height="390" style="aspect-ratio:1200/554;object-fit:cover" alt=""><figcaption><span class="z" lang="zh-Hant">標題畫面</span><span class="e" lang="en">Title screen</span></figcaption></figure></div>
+<p class="note" style="margin-top:20px"><span class="z" lang="zh-Hant">2026 年 12 月的測試版畫面，美術還是草稿。</span><span class="e" lang="en">Screens from the December 2026 test build. The art is still in draft.</span></p></div></section>
+<section class="band" style="background:var(--yellow)"><div class="wrap"><h2><span class="z" lang="zh-Hant">玩法本身就在教動物福利</span><span class="e" lang="en">The rules themselves teach animal welfare</span></h2><ul class="rules"><li><h3><span class="z" lang="zh-Hant">狗的訊號自然出現</span><span class="e" lang="en">Signals appear naturally</span></h3><p><span class="z" lang="zh-Hant">畫面不會跳出「牠不舒服了」的提示，玩家要自己看。摸完再用回放一起看剛剛發生什麼。</span><span class="e" lang="en">No pop-up says “it’s uncomfortable”. You have to notice, and a replay afterwards shows what happened.</span></p></li><li><h3><span class="z" lang="zh-Hant">不獎勵摸越久越好</span><span class="e" lang="en">No reward for petting longer</span></h3><p><span class="z" lang="zh-Hant">停手也是對的選擇。有時候牠今天就是不想被摸。</span><span class="e" lang="en">Stopping is a right answer too. Some days it just doesn’t want to be petted.</span></p></li><li><h3><span class="z" lang="zh-Hant">狗走開，不追</span><span class="e" lang="en">If it walks away, don’t follow</span></h3><p><span class="z" lang="zh-Hant">牠回不回來，要看牠當下的狀態。</span><span class="e" lang="en">Whether it comes back depends on how it feels right then.</span></p></li><li><h3><span class="z" lang="zh-Hant">提案的人不審自己</span><span class="e" lang="en">Nobody reviews their own idea</span></h3><p><span class="z" lang="zh-Hant">行為內容由一個 AI 角色提，另一個檢查，最後由我決定。上架前打算再請真人專家看過。</span><span class="e" lang="en">One AI role proposes behaviour content, another checks it, and I decide. I plan to have a human expert review it before release.</span></p></li></ul></div></section>
+<section class="band dev"><div class="wrap two"><div><h2><span class="z" lang="zh-Hant"><span class="k">同一個房間，</span><span class="k">三個版本</span></span><span class="e" lang="en">One room, three versions</span></h2>
+<div class="vers" id="vers"><button class="btn plain" type="button">v0.2</button><button class="btn plain" type="button">v0.3</button><button class="btn plain" type="button">v0.4</button></div>
+<p class="lead" id="vsay" role="status"></p><p><a href="posts/first-screen.html"><span class="z" lang="zh-Hant">看完整的開發紀錄</span><span class="e" lang="en">Read the full story</span></a></p>
+<p class="note" style="color:inherit"><span class="z" lang="zh-Hant">遊戲用 Phaser 3 和 TypeScript 製作。Grok Bot 幫忙企劃，Claude 寫程式，每一步由我試玩後決定要不要留。</span><span class="e" lang="en">Built with Phaser 3 and TypeScript. Grok Bot helped plan, Claude wrote the code, and I playtested every step before deciding what stayed.</span></p></div>
+<div class="cmp" id="cmp"><img src="assets/img/room-v02.png" alt=""><img src="assets/img/room-v03.png" alt=""><img src="assets/img/room-v04.png" alt=""></div></div></section>
+
+</main>
+<footer class="foot" id="contact"><div class="wrap">
+<h2><span class="z" lang="zh-Hant"><span class="k">有事想一起做，</span><span class="k">寫信給我</span></span><span class="e" lang="en">Want to build something? Write to me</span></h2>
+<a class="mail" href="mailto:krischiang0301@gmail.com">krischiang0301@gmail.com</a>
+<div class="links"><a href="https://github.com/Kris3131">GitHub</a><a href="resume.html"><span class="z" lang="zh-Hant">履歷</span><span class="e" lang="en">Résumé</span></a><a href="blog.html"><span class="z" lang="zh-Hant">文章</span><span class="e" lang="en">Blog</span></a></div>
+<p class="note"><span class="z" lang="zh-Hant">這是我的個人網站，不代表任何任職單位。網站裡的案件示範都是假資料。</span><span class="e" lang="en">This is my personal site and does not speak for any employer. Every case shown in the demos is made up.</span></p>
+</div></footer>
+<script src="assets/site.js"></script>
+<script>
+{ // 摸摸示範：先舔嘴，再轉頭；還不停手，牠就走開。每次長度不同，看訊號不看時間
+  const pet = document.getElementById('pet'), d = document.getElementById('d'), w = pet.querySelector('.w'), hand = document.getElementById('hand'), say = document.getElementById('say');
+  const f = n => { d.src = `assets/img/dog-${n}.png`; };
+  ['enjoying-02', 'lip-licking-01', 'lip-licking-02', 'turning-away-01', 'relaxed-after-stop-01'].forEach(n => { new Image().src = `assets/img/dog-${n}.png`; });
+  let on = false, phase = '', timers = [], tick;
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms)), clear = () => { timers.forEach(clearTimeout); timers = []; clearInterval(tick); };
+  const tell = (z, e) => { say.innerHTML = T(z, e); };
+  const flip = (a, b, ms) => { clearInterval(tick); let k = 0; f(a); tick = setInterval(() => f((k ^= 1) ? b : a), ms); };
+  const rest = () => { clear(); phase = 'ready'; pet.classList.remove('gone'); w.style.transform = ''; f('enjoying-01'); tell('牠看起來很放鬆。按住牠，開始摸。', 'It looks relaxed. Press and hold to pet it.'); };
+  const start = () => {
+    if (on || phase !== 'ready') return;
+    on = true; pet.classList.add('hold'); phase = 'fine'; tell('……', '…'); flip('enjoying-01', 'enjoying-02', 520);
+    const t = 3000 + Math.random() * 4000;
+    later(() => { phase = 'lick'; flip('lip-licking-01', 'lip-licking-02', 380); }, t);
+    later(() => { phase = 'turn'; clearInterval(tick); f('turning-away-01'); }, t + 1700);
+    later(() => { on = false; phase = 'gone'; clearInterval(tick); pet.classList.remove('hold'); pet.classList.add('gone'); let k = 0; tick = setInterval(() => { w.src = `assets/img/map-walk-0${(k ^= 1) + 1}.png`; }, 200);
+      tell('牠起身走開了。剛剛牠先舔嘴，又把頭轉開，都可能是在說「先這樣就好」。讓牠休息一下。', 'It got up and left. It licked its lips, then turned its head. Both can mean “that’s enough for now”. Let it rest.'); later(rest, 6500); }, t + 4200);
+  };
+  const stop = () => {
+    if (!on) return; on = false; pet.classList.remove('hold'); clear();
+    const p = phase; phase = 'after'; f('relaxed-after-stop-01');
+    if (p === 'fine') tell('你先停手了，牠還很放鬆。想停就停，沒有對錯。', 'You stopped while it was still relaxed. That’s fine. There’s no wrong time to stop.');
+    if (p === 'lick') tell('你看到了。牠剛剛舔了嘴，身體也收回來一點，有時候這是「快夠了」的訊號。', 'You caught it. It licked its lips and drew back a little. Sometimes that means “nearly enough”.');
+    if (p === 'turn') tell('牠把頭轉開，你就停手了。這樣牠會知道，說不是有用的。', 'It turned its head and you stopped. Now it knows that saying no works.');
+    later(rest, 5200);
+  };
+  const move = e => { const r = pet.getBoundingClientRect(); hand.style.left = e.clientX - r.left + 'px'; hand.style.top = e.clientY - r.top + 'px'; };
+  pet.addEventListener('pointerdown', e => { if (e.button) return; try { pet.setPointerCapture(e.pointerId); } catch (x) {} move(e); start(); });
+  pet.addEventListener('pointermove', move); ['pointerup', 'pointercancel', 'blur'].forEach(n => pet.addEventListener(n, stop));
+  pet.addEventListener('contextmenu', e => e.preventDefault());
+  pet.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); hand.style.left = '45%'; hand.style.top = '60%'; start(); } }); pet.addEventListener('keyup', stop);
+  rest();
+}
+{ // 版本對照
+  const im = [...document.querySelectorAll('#cmp img')], bs = [...document.querySelectorAll('#vers button')], s = document.getElementById('vsay');
+  const txt = [['第一次能完整玩。圖是程式畫的暫代品，還會跑版。', 'The first fully playable build. Placeholder shapes, and the layout kept breaking.'], ['修好跑版，中文會自動換行，換成明亮的底色。', 'Layout fixed, Chinese text wraps, and the background turned bright.'], ['狗、人和房間換成同一套彩色像素畫。', 'The dog, the person and the room finally share one pixel-art style.']];
+  const pick = n => { im.forEach((x, i) => x.style.setProperty('--x', i <= n ? '0%' : '100%')); bs.forEach((b, i) => b.setAttribute('aria-pressed', i === n)); s.innerHTML = T(...txt[n]); };
+  bs.forEach((b, i) => b.addEventListener('click', () => pick(i))); pick(0);
+}
+</script>
+</body>
+</html>

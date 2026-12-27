@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh" data-title-en="The investigation workbench | Kris">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>調查工作台｜Kris</title>
+<meta name="description" content="把動保調查的標準流程拆開，找出吃掉時間的雜事，再用工作台和 SKILL 收走。">
+<meta property="og:title" content="調查工作台｜Kris">
+<meta property="og:description" content="把動保調查的標準流程拆開，找出吃掉時間的雜事，再用工作台和 SKILL 收走。">
+<meta property="og:type" content="website">
+<script>try{var l=localStorage.getItem('lang')}catch(e){}document.documentElement.dataset.lang=l||(/^zh/i.test(navigator.language)?'zh':'en')</script>
+<link rel="icon" href="assets/img/map-idle-01.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@900&family=Noto+Sans+TC:wght@400;700&family=Noto+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.top{background:var(--pink)}
+.sw{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:28px 0}
+.stages{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+.stages li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) minmax(0,1.25fr);gap:8px 28px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}
+.stages h3{font-size:1.1rem}.stages p{margin:0;line-height:1.55}
+.do{font-weight:700}.do::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;border:3px solid var(--red);margin-right:9px;vertical-align:-1px}
+.swap{display:grid}.swap>*{grid-area:1/1;padding:11px 15px;border-radius:4px;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.25,1.05)}
+.swap .old{background:var(--yellow)}.swap .new{background:var(--mint);opacity:0;transform:rotateX(80deg)}
+.done .old{opacity:0;transform:rotateX(-80deg)}.done .new{opacity:1;transform:none}
+.stages li:nth-child(n) .swap>*{transition-delay:calc(var(--i)*60ms)}
+.stages .hd{display:grid;padding:10px 0;font-size:.9rem;color:var(--soft);font-weight:700}
+@media(max-width:760px){.stages li{grid-template-columns:minmax(0,1fr)}.stages .hd{display:none}}
+.blue{background:var(--blue);color:#fff}.blue .note{color:#dfe3ff}.blue :focus-visible{outline-color:var(--yellow)}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:32px}
+@media(max-width:820px){.play{grid-template-columns:minmax(0,1fr)}}
+.desk{background:#fff;color:var(--ink);border-radius:6px;padding:22px;display:flex;flex-direction:column}
+.desk h3{margin-bottom:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{border:2px solid var(--ink);background:#fff;border-radius:6px 6px 0 0;border-bottom:0;padding:8px 11px;min-height:44px;font-size:.92rem}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pane{border:2px solid var(--ink);padding:18px;min-height:150px;display:grid;place-content:center;justify-items:center;text-align:center;gap:8px}.pane p{margin:0}
+.ticks{list-style:none;margin:16px 0 0;padding:0}.ticks li{padding:7px 0 7px 32px;position:relative;border-bottom:1px solid var(--line)}
+.ticks li::before{content:"";position:absolute;left:2px;top:11px;width:18px;height:18px;border:2px solid var(--ink);border-radius:3px}
+.ticks li.ok::before{background:var(--mint)}.ticks li.ok::after{content:"";position:absolute;left:8px;top:13px;width:6px;height:11px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(42deg)}
+.ticks li.now{font-weight:700;background:var(--yellow)}
+.count{font-family:var(--disp);font-weight:900;font-size:1.5rem;margin:16px 0 0}
+.slack{border:2px solid var(--ink);padding:18px;min-height:206px;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center}.slack p{margin:0}
+.res{min-height:3.5em;margin-top:24px;font-family:var(--disp);font-weight:900;font-size:clamp(1.2rem,2.4vw,1.7rem);line-height:1.4}
+.day{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:28px 0 18px}.day output{font-family:var(--disp);font-weight:900;font-size:2rem;min-width:5.2em}
+input[type=range]{flex:1 1 260px;height:44px;accent-color:var(--blue)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.col{border:2px solid var(--ink);border-radius:6px;padding:14px;min-height:330px}.col h3{font-size:1.05rem;margin-bottom:12px;display:flex;justify-content:space-between}
+.col.late{border-color:var(--red)}.col.late h3{color:var(--red)}
+.case{background:#eef0ff;border-radius:4px;padding:10px 12px;margin-bottom:10px;line-height:1.45;font-size:.95rem}.case b{display:block}.soon .case{background:var(--yellow)}.late .case{background:#fff;outline:2px solid var(--red)}
+@media(max-width:760px){.board{grid-template-columns:minmax(0,1fr)}.col{min-height:92px}}
+.yel{background:var(--yellow)}
+.flow{list-style:none;padding:0;margin:0}.flow li{display:flex;gap:14px;padding:9px 14px;border-radius:4px;transition:background .3s}
+.flow li span.n{font-family:var(--disp);font-weight:900;width:1.4em;flex:none}.flow li.on{background:#fff;font-weight:700}.flow li.ok{background:rgba(255,255,255,.5)}
+.gate{background:#fff;border:2px solid var(--ink);border-radius:6px;padding:22px}
+.req{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.req p{margin:0;flex:1 1 210px}
+.req button{min-height:44px;border:2px solid var(--ink);border-radius:6px;background:#fff;padding:0 14px;font-weight:700}.req button.y{background:var(--mint)}
+.req[data-r] button{display:none}.req em{font-style:normal;font-weight:700}
+.memo{border:2px solid var(--ink);border-radius:6px;padding:10px 20px}.memo p{margin:0;padding:12px 0;border-bottom:1px solid var(--line);max-width:none}.memo p:last-child{border:0}
+.memo .src{display:none;font-weight:700;font-size:.85rem;border-radius:3px;padding:2px 8px;margin-right:8px}.memo .m{display:none;background:var(--ink);color:#fff;border-radius:3px;padding:1px 8px}.memo .cut{transition:opacity .3s}
+.ruled .src{display:inline}.ruled .m{display:inline}.ruled .raw{display:none}.ruled .cut{text-decoration:line-through;color:var(--soft)}.memo .why{display:none;color:var(--red);font-weight:700;font-size:.9rem}.ruled .why{display:block}
+.fm{list-style:none;padding:0;margin:22px 0 0}.fm li{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:14px;align-items:center;padding:7px 0}.fm i{height:20px;background:var(--line);position:relative;border-radius:3px}.fm i b{position:absolute;top:0;bottom:0;background:var(--blue);border-radius:3px}
+.fm.txt li{grid-template-columns:minmax(0,8.5em) minmax(0,1fr)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:36px 0}.nums strong{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.1;margin-bottom:10px}
+@media(max-width:760px){.nums{grid-template-columns:minmax(0,1fr)}}
+.hrs{margin:0;padding:0;list-style:none}.hrs li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 9em;gap:16px;align-items:center;padding:9px 0}.hrs i{height:26px;position:relative;border-bottom:2px solid var(--line)}.hrs i b{position:absolute;top:0;bottom:0;background:var(--pink);border:2px solid var(--ink);border-radius:3px}
+@media(max-width:700px){.hrs li{grid-template-columns:minmax(0,1fr) auto}.hrs i{grid-column:1/-1;grid-row:2}}
+.honest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;margin-top:32px}.honest h3{margin-bottom:8px}@media(max-width:760px){.honest{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span class="z" lang="zh-Hant">跳到內容</span><span class="e" lang="en">Skip to content</span></a>
+<header class="nav"><nav class="wrap" data-aria-zh="主選單" data-aria-en="Main">
+<a class="me" href="index.html">Kris</a>
+<a href="index.html#works" aria-current=true><span class="z" lang="zh-Hant">作品</span><span class="e" lang="en">Work</span></a>
+<a href="blog.html"><span class="z" lang="zh-Hant">文章</span><span class="e" lang="en">Blog</span></a>
+<a href="resume.html"><span class="z" lang="zh-Hant">履歷</span><span class="e" lang="en">Résumé</span></a>
+<button class="lang" id="lang" type="button">English</button>
+</nav></header>
+<main id="main">
+
+<section class="top"><div class="wrap"><h1><span class="z" lang="zh-Hant"><span class="k">一個案件，五個系統，</span><span class="k">同一筆資料抄了又抄</span></span><span class="e" lang="en">One case, five systems, the same facts typed again and again</span></h1>
+<p class="lead"><span class="z" lang="zh-Hant">我是動物保護調查員，也是這套工具的使用者。這一頁說明我怎麼把部門的標準流程（SOP）拆開，找出吃掉時間的雜事，再做成調查工作台和兩類 SKILL。</span><span class="e" lang="en">I’m an animal protection investigator, and I use these tools myself. This page shows how I took our standard procedures apart, found the busywork eating our time, and built a workbench and two kinds of AI skills.</span></p>
+<p class="note" style="color:inherit"><span class="z" lang="zh-Hant">SKILL 是寫給 AI 看的工作手冊：什麼時候做、照什麼順序、哪些事不能自己決定。頁面上的案件都是假資料，畫面是為這個網站重畫的示範。</span><span class="e" lang="en">A skill is a work manual for an AI: when to act, in what order, and what it must not decide. All cases here are made up, and the screens were redrawn for this site.</span></p></div></section>
+
+<section class="band"><div class="wrap"><h2><span class="z" lang="zh-Hant"><span class="k">流程本身沒有錯，</span><span class="k">是每一步都夾帶雜事</span></span><span class="e" lang="en">The procedures are sound. Every step just drags busywork along</span></h2>
+<p class="lead" style="margin-top:20px"><span class="z" lang="zh-Hant">SOP 規定三天內聯繫、一個月內首訪、三十天內更新，這些都是為了動物好。問題是每一步都要在不同系統重填一次，還要靠記憶追蹤。</span><span class="e" lang="en">Contact within three days, a first visit within a month, an update every thirty days: these rules protect animals. But each step also means refilling another system and tracking deadlines from memory.</span></p>
+<div class="sw"><button class="btn" id="swap" type="button" aria-pressed="false"><span class="z" lang="zh-Hant">換成工作台的做法</span><span class="e" lang="en">Switch to the workbench</span></button><span id="swapsay" role="status"><span class="z" lang="zh-Hant">黃色：搬資料的雜事</span><span class="e" lang="en">Yellow: busywork</span></span></div>
+<ol class="stages" id="stages"><li class="hd" aria-hidden="true"><span><span class="z" lang="zh-Hant">流程</span><span class="e" lang="en">Step</span></span><span><span class="z" lang="zh-Hant">需要人判斷</span><span class="e" lang="en">Needs judgement</span></span><span><span class="z" lang="zh-Hant">跟著來的事</span><span class="e" lang="en">What comes with it</span></span></li><li style="--i:0"><h3><span class="z" lang="zh-Hant">接到新案</span><span class="e" lang="en">New case arrives</span></h3><p class="do"><span class="z" lang="zh-Hant">讀案情，判斷要不要受理</span><span class="e" lang="en">Read it and decide whether to take it</span></p><div class="swap"><p class="old"><span class="z" lang="zh-Hant">建資料夾、存附件、在 Notion 開新頁</span><span class="e" lang="en">Create a folder, save attachments, open a Notion page</span></p><p class="new"><span class="z" lang="zh-Hant">排程自動建好</span><span class="e" lang="en">Created automatically on a schedule</span></p></div></li><li style="--i:1"><h3><span class="z" lang="zh-Hant">聯繫通報人</span><span class="e" lang="en">Contact the reporter</span></h3><p class="do"><span class="z" lang="zh-Hant">問清楚動物現況</span><span class="e" lang="en">Find out how the animal is now</span></p><div class="swap"><p class="old"><span class="z" lang="zh-Hant">靠記憶想：還有誰沒聯繫？</span><span class="e" lang="en">Try to remember who still needs a call</span></p><p class="new"><span class="z" lang="zh-Hant">看板標出還沒聯繫的案件</span><span class="e" lang="en">The board shows who hasn’t been contacted</span></p></div></li><li style="--i:2"><h3><span class="z" lang="zh-Hant">安排外出</span><span class="e" lang="en">Plan the trip</span></h3><p class="do"><span class="z" lang="zh-Hant">決定先去哪一案</span><span class="e" lang="en">Decide which case comes first</span></p><div class="swap"><p class="old"><span class="z" lang="zh-Hant">逐案查地址、排順序、寫行事曆</span><span class="e" lang="en">Look up addresses, order the stops, fill in the calendar</span></p><p class="new"><span class="z" lang="zh-Hant">地圖建議路線，確認後寫進行事曆</span><span class="e" lang="en">A map suggests the route; confirm and it goes in the calendar</span></p></div></li><li style="--i:3"><h3><span class="z" lang="zh-Hant">外出當天</span><span class="e" lang="en">Visit day</span></h3><p class="do"><span class="z" lang="zh-Hant">看現場、和飼主溝通</span><span class="e" lang="en">See the site and talk with the owner</span></p><div class="swap"><p class="old"><span class="z" lang="zh-Hant">建資料夾、貼連結、開紀錄、改 Notion</span><span class="e" lang="en">Create a folder, paste links, start a record, update Notion</span></p><p class="new"><span class="z" lang="zh-Hant">Slack 打卡一次，四件事在背景完成</span><span class="e" lang="en">One check-in on Slack does all four</span></p></div></li><li style="--i:4"><h3><span class="z" lang="zh-Hant">補紀錄</span><span class="e" lang="en">Write it up</span></h3><p class="do"><span class="z" lang="zh-Hant">寫下看到什麼、判斷什麼</span><span class="e" lang="en">Write what you saw and concluded</span></p><div class="swap"><p class="old"><span class="z" lang="zh-Hant">找檔案、開格式、想哪些還沒補</span><span class="e" lang="en">Find files, set up the format, recall what’s missing</span></p><p class="new"><span class="z" lang="zh-Hant">紀錄範本先開好，內容仍由人寫</span><span class="e" lang="en">The template is ready; a person writes the content</span></p></div></li><li style="--i:5"><h3><span class="z" lang="zh-Hant">持續追蹤</span><span class="e" lang="en">Follow up</span></h3><p class="do"><span class="z" lang="zh-Hant">決定下一步</span><span class="e" lang="en">Decide the next step</span></p><div class="swap"><p class="old"><span class="z" lang="zh-Hant">一案一案點開看最後日期</span><span class="e" lang="en">Open every case to check its last date</span></p><p class="new"><span class="z" lang="zh-Hant">久沒更新的案件自動列出來</span><span class="e" lang="en">Stale cases list themselves</span></p></div></li><li style="--i:6"><h3><span class="z" lang="zh-Hant">回報進度</span><span class="e" lang="en">Report progress</span></h3><p class="do"><span class="z" lang="zh-Hant">說明困難和需要的協助</span><span class="e" lang="en">Explain what’s stuck and what’s needed</span></p><div class="swap"><p class="old"><span class="z" lang="zh-Hant">逐一詢問、自己統計件數</span><span class="e" lang="en">Ask around and count cases by hand</span></p><p class="new"><span class="z" lang="zh-Hant">依負責人和地區自動統計</span><span class="e" lang="en">Counted by owner and region automatically</span></p></div></li></ol>
+<p class="note" style="margin-top:20px"><span class="z" lang="zh-Hant">「原本的做法」是依 SOP 要求的步驟整理。紅圈標的事，不管按不按按鈕都不會變，那才是調查員的工作。</span><span class="e" lang="en">The original steps are reconstructed from what the procedures require. The items marked with a red circle never change. That is the investigator’s real job.</span></p></div></section>
+
+<section class="band blue"><div class="wrap"><h2><span class="z" lang="zh-Hant">換你當一次調查員</span><span class="e" lang="en">Your turn to be the investigator</span></h2>
+<p class="lead" style="margin-top:20px"><span class="z" lang="zh-Hant">你剛結束一趟訪查。先照舊方法把四件事做完，再試試打卡。</span><span class="e" lang="en">You’ve just finished a visit. Do the four chores the old way, then try checking in.</span></p>
+<div class="play"><div class="desk"><h3><span class="z" lang="zh-Hant">以前：四件事，四個地方</span><span class="e" lang="en">Before: four chores, four places</span></h3><div class="tabs" id="tabs"></div><div class="pane" id="pane" aria-live="polite"></div><ol class="ticks" id="oldt"></ol><p class="count" id="oldc"></p></div>
+<div class="desk"><h3><span class="z" lang="zh-Hant">現在：在 Slack 打卡</span><span class="e" lang="en">Now: check in on Slack</span></h3><div class="slack"><p><span class="z" lang="zh-Hant">DEMO-07 訪查完成了嗎？</span><span class="e" lang="en">Finished visiting DEMO-07?</span></p><button class="btn" id="punch" type="button"><span class="z" lang="zh-Hant">打卡</span><span class="e" lang="en">Check in</span></button></div><ol class="ticks" id="newt"></ol><p class="count" id="newc"></p></div></div>
+<p class="res" id="res" role="status"></p><p class="note"><span class="z" lang="zh-Hant">示意操作，用來感受步驟數，不是實測時間。真的按錯時可以取消打卡，Notion 會還原。</span><span class="e" lang="en">This illustrates the number of steps, not measured time. In real use a mistaken check-in can be cancelled and Notion is restored.</span></p></div></section>
+
+<section class="band"><div class="wrap"><h2><span class="z" lang="zh-Hant"><span class="k">期限不用記，</span><span class="k">案件自己會浮上來</span></span><span class="e" lang="en">Nobody memorises deadlines. Cases surface on their own</span></h2>
+<p class="lead" style="margin-top:20px"><span class="z" lang="zh-Hant">我把 SOP 的三個期限寫成看板規則。拉動日期，看案件怎麼移動。</span><span class="e" lang="en">I turned three deadlines from the procedures into board rules. Drag the date and watch the cases move.</span></p>
+<div class="day"><output id="dayo" for="day"></output><input type="range" id="day" min="1" max="60" value="2" data-aria-zh="日期" data-aria-en="Day" aria-label="日期"></div>
+<div class="board" id="board"><div class="col"><h3><span class="z" lang="zh-Hant">進行中</span><span class="e" lang="en">On track</span><span></span></h3><div></div></div><div class="col soon"><h3><span class="z" lang="zh-Hant">快到期</span><span class="e" lang="en">Due soon</span><span></span></h3><div></div></div><div class="col late"><h3><span class="z" lang="zh-Hant">逾期</span><span class="e" lang="en">Overdue</span><span></span></h3><div></div></div></div>
+</div></section>
+
+<section class="band yel"><div class="wrap"><h2><span class="z" lang="zh-Hant"><span class="k">SKILL：AI 擬稿，</span><span class="k">人按同意</span></span><span class="e" lang="en">Skills: AI drafts, a person approves</span></h2>
+<p class="lead" style="margin-top:20px"><span class="z" lang="zh-Hant">有些雜事不是搬資料，而是要讀完一堆內容再整理。我把這些 SOP 寫成 SKILL，早上由我啟動，AI 依序做八件事，最後整理成一張待同意清單。</span><span class="e" lang="en">Some busywork means reading a lot before you can write a little. I wrote those procedures up as skills. I start the run in the morning, the AI works through eight jobs, and everything ends in one approval list.</span></p>
+<div class="two" style="align-items:start;margin-top:32px"><div><button class="btn plain" id="run" type="button"><span class="z" lang="zh-Hant">跑早上流程</span><span class="e" lang="en">Run the morning routine</span></button><ol class="flow" id="flow" style="margin-top:18px"><li><span class="n">1</span><span><span class="z" lang="zh-Hant">派案</span><span class="e" lang="en">Assign new cases</span></span></li><li><span class="n">2</span><span><span class="z" lang="zh-Hant">整理信箱</span><span class="e" lang="en">Sort the inbox</span></span></li><li><span class="n">3</span><span><span class="z" lang="zh-Hant">新案建檔</span><span class="e" lang="en">Set up new cases</span></span></li><li><span class="n">4</span><span><span class="z" lang="zh-Hant">案件評估草稿</span><span class="e" lang="en">Draft assessments</span></span></li><li><span class="n">5</span><span><span class="z" lang="zh-Hant">擬回信</span><span class="e" lang="en">Draft replies</span></span></li><li><span class="n">6</span><span><span class="z" lang="zh-Hant">把來信記回案件</span><span class="e" lang="en">Log emails to cases</span></span></li><li><span class="n">7</span><span><span class="z" lang="zh-Hant">檢查久沒更新的案件</span><span class="e" lang="en">Check for stale cases</span></span></li><li><span class="n">8</span><span><span class="z" lang="zh-Hant">整理每日總覽</span><span class="e" lang="en">Compile the daily overview</span></span></li></ol></div>
+<div class="gate"><h3><span class="z" lang="zh-Hant">待同意清單</span><span class="e" lang="en">Waiting for approval</span></h3><p class="note" id="gatesay" role="status"><span class="z" lang="zh-Hant">還沒開始</span><span class="e" lang="en">Not started</span></p><div id="reqs"></div></div></div>
+<p style="margin-top:28px"><span class="z" lang="zh-Hant">有一個例外：派案時，AI 可以直接寫入三項事先授權的欄位，其他一律等人同意。寄信、結案和要不要通報主管機關，都由人決定。</span><span class="e" lang="en">One exception: when assigning cases, the AI may write three fields that were approved in advance. Everything else waits. Sending email, closing a case and reporting to the authorities are always human decisions.</span></p>
+<p><a href="posts/auto-dispatch.html"><span class="z" lang="zh-Hant">為什麼不讓它全自動？我試過，後來停掉了</span><span class="e" lang="en">Why not fully automatic? I tried it and switched it off</span></a></p></div></section>
+
+<section class="band"><div class="wrap"><h2><span class="z" lang="zh-Hant"><span class="k">發文 SKILL：</span><span class="k">先守住事實，再談文筆</span></span><span class="e" lang="en">The writing skill: facts first, style second</span></h2>
+<div class="two" style="align-items:start;margin-top:28px"><div><p class="lead"><span class="z" lang="zh-Hant">調查員日誌要讓大家理解現場，但不能洩漏個資，也不能把聽來的事寫成看到的。這些規則很容易在趕稿時漏掉，所以我寫進 SKILL。</span><span class="e" lang="en">Investigator’s Log posts help people understand what happens in the field. They must not leak personal details or present hearsay as something we saw. Those checks slip when you’re rushing, so I put them in the skill.</span></p>
+<button class="btn" id="rule" type="button" aria-pressed="false"><span class="z" lang="zh-Hant">套用發文規則</span><span class="e" lang="en">Apply the writing rules</span></button></div>
+<div class="memo" id="memo">
+<p><span class="src" style="background:var(--yellow)"><span class="z" lang="zh-Hant">通報人表示</span><span class="e" lang="en">Reporter says</span></span><span class="z" lang="zh-Hant">狗被綁了很久。</span><span class="e" lang="en">The dog has been tied up for a long time.</span></p>
+<p><span class="src" style="background:var(--mint)"><span class="z" lang="zh-Hant">調查員看到</span><span class="e" lang="en">Seen on site</span></span><span class="z" lang="zh-Hant"><span class="raw">示範路 12 號</span><span class="m">某社區</span>門口有一隻白狗，水盆是空的，繩子約一公尺。</span><span class="e" lang="en">A white dog outside <span class="raw">12 Demo Road</span><span class="m">a home</span>. Its water bowl was empty and its rope about a metre long.</span></p>
+<p><span class="src" style="background:var(--pink)"><span class="z" lang="zh-Hant">飼主說明</span><span class="e" lang="en">Owner says</span></span><span class="z" lang="zh-Hant"><span class="raw">王先生</span><span class="m">飼主</span>說白天在上班，晚上才有時間加水。</span><span class="e" lang="en"><span class="raw">Mr Wang</span><span class="m">The owner</span> said he works days and refills the water at night.</span></p>
+<p><span class="cut"><span class="z" lang="zh-Hant">牠一定從來沒有被愛過。</span><span class="e" lang="en">It has surely never been loved.</span></span><span class="why"><span class="z" lang="zh-Hant">刪除：看不出來，也查證不了</span><span class="e" lang="en">Removed: can’t be seen or verified</span></span></p></div></div>
+<h3 style="margin-top:56px"><span class="z" lang="zh-Hant">同一份事實，換成不同長度</span><span class="e" lang="en">One set of facts, several lengths</span></h3>
+<ul class="fm"><li><span><span class="z" lang="zh-Hant">快速版</span><span class="e" lang="en">Quick version</span></span><i><b style="left:25.0%;width:15.0%"></b></i><span>250–400 <span class="z" lang="zh-Hant">字</span><span class="e" lang="en">chars</span></span></li><li><span><span class="z" lang="zh-Hant">IG 短文</span><span class="e" lang="en">Instagram</span></span><i><b style="left:35.0%;width:25.0%"></b></i><span>350–600 <span class="z" lang="zh-Hant">字</span><span class="e" lang="en">chars</span></span></li><li><span><span class="z" lang="zh-Hant">調查員日誌</span><span class="e" lang="en">Investigator’s Log</span></span><i><b style="left:50.0%;width:30.0%"></b></i><span>500–800 <span class="z" lang="zh-Hant">字</span><span class="e" lang="en">chars</span></span></li><li><span><span class="z" lang="zh-Hant">Facebook 完整版</span><span class="e" lang="en">Facebook, full</span></span><i><b style="left:60.0%;width:40.0%"></b></i><span>600–1000 <span class="z" lang="zh-Hant">字</span><span class="e" lang="en">chars</span></span></li></ul>
+<p><span class="z" lang="zh-Hant">也可以改成 5 到 7 頁的輪播，或 3 到 5 張限時動態。SKILL 只交草稿，發不發由人決定。</span><span class="e" lang="en">It can also become a 5 to 7 page carousel or 3 to 5 stories. The skill only hands over drafts; a person decides what gets posted.</span></p></div></section>
+
+<section class="band" style="background:var(--mint)"><div class="wrap"><h2><span class="z" lang="zh-Hant">目前看到的結果</span><span class="e" lang="en">What we’ve seen so far</span></h2>
+<div class="nums"><div><strong><span class="z" lang="zh-Hant">約 91%</span><span class="e" lang="en">About 91%</span></strong><p><span class="z" lang="zh-Hant">近八週部門的外出案件有打卡紀錄。這是紀錄。</span><span class="e" lang="en">of the team’s visits over eight weeks have a check-in on record. This is recorded.</span></p></div><div><strong><span class="z" lang="zh-Hant">每週 22 次</span><span class="e" lang="en">22 a week</span></strong><p><span class="z" lang="zh-Hant">排定的自動同步。前一輪沒跑完會略過，所以是預定次數。</span><span class="e" lang="en">scheduled syncs. A run is skipped if the last one hasn’t finished, so this is the planned number.</span></p></div><div><strong><span class="z" lang="zh-Hant">8–16 小時</span><span class="e" lang="en">8–16 hours</span></strong><p><span class="z" lang="zh-Hant">部門每週可能省下的重複作業。這是估計，還沒實測。</span><span class="e" lang="en">of repetitive work the team may save each week. This is an estimate, not a measurement.</span></p></div></div>
+<h3><span class="z" lang="zh-Hant">8 到 16 小時怎麼估出來的</span><span class="e" lang="en">Where the 8 to 16 hours comes from</span></h3>
+<ul class="hrs" style="margin-top:14px"><li><span><span class="z" lang="zh-Hant">工作台與自動同步</span><span class="e" lang="en">Workbench and syncs</span></span><i style="border-color:var(--ink)"><b style="left:46.875%;width:47.12499999999999%"></b></i><span><span class="z" lang="zh-Hant">約 4–7.5 小時</span><span class="e" lang="en">about 4–7.5 h</span></span></li><li><span><span class="z" lang="zh-Hant">派案 SKILL</span><span class="e" lang="en">Assignment skill</span></span><i style="border-color:var(--ink)"><b style="left:20.0%;width:25.0%"></b></i><span><span class="z" lang="zh-Hant">約 1.5–3.5 小時</span><span class="e" lang="en">about 1.5–3.5 h</span></span></li><li><span><span class="z" lang="zh-Hant">其他案件 SKILL</span><span class="e" lang="en">Other case skills</span></span><i style="border-color:var(--ink)"><b style="left:30.25%;width:30.125%"></b></i><span><span class="z" lang="zh-Hant">約 2.5–5 小時</span><span class="e" lang="en">about 2.5–5 h</span></span></li></ul>
+<p class="note" style="color:inherit;margin-top:16px"><span class="z" lang="zh-Hant">算法是「每次省幾分鐘 × 每週次數」。次數多半來自紀錄，分鐘數依 SOP 步驟估計。開發和維護的時間沒有扣掉。</span><span class="e" lang="en">Minutes saved per task times tasks per week. Most counts come from records; the minutes are estimated from the procedure steps. Time spent building and maintaining is not deducted.</span></p></div></section>
+
+<section class="band"><div class="wrap"><h2><span class="z" lang="zh-Hant">怎麼做出來的</span><span class="e" lang="en">How it was built</span></h2><div class="honest">
+<div><h3><span class="z" lang="zh-Hant">我負責的</span><span class="e" lang="en">My part</span></h3><p><span class="z" lang="zh-Hant">需求、流程規則、取捨、驗收，以及每一次合併和上線的決定。</span><span class="e" lang="en">Requirements, the rules, trade-offs, acceptance, and every decision to merge and release.</span></p></div>
+<div><h3><span class="z" lang="zh-Hant">AI 負責的</span><span class="e" lang="en">The AI’s part</span></h3><p><span class="z" lang="zh-Hant">程式多由 AI 工具撰寫。Claude Code 做介面、文件和部署，Codex 做後端和資安。</span><span class="e" lang="en">AI tools wrote most of the code. Claude Code handled the interface, documents and deployment; Codex handled the back end and security.</span></p></div>
+<div><h3><span class="z" lang="zh-Hant">互相檢查</span><span class="e" lang="en">Cross-checking</span></h3><p><span class="z" lang="zh-Hant">後來訂下規則：寫程式的 AI 不審自己的成果，要由另一個工具檢查。</span><span class="e" lang="en">A rule we settled on along the way: the AI that wrote the code never reviews it. Another tool does.</span></p></div>
+<div><h3><span class="z" lang="zh-Hant">保護個資</span><span class="e" lang="en">Protecting people</span></h3><p><span class="z" lang="zh-Hant">管理員看得到全部案件，調查員只看得到自己的。測試和截圖只用假資料。</span><span class="e" lang="en">Admins see every case; investigators see only their own. Tests and screenshots use made-up data only.</span></p></div></div></div></section>
+
+</main>
+<footer class="foot" id="contact"><div class="wrap">
+<h2><span class="z" lang="zh-Hant"><span class="k">有事想一起做，</span><span class="k">寫信給我</span></span><span class="e" lang="en">Want to build something? Write to me</span></h2>
+<a class="mail" href="mailto:krischiang0301@gmail.com">krischiang0301@gmail.com</a>
+<div class="links"><a href="https://github.com/Kris3131">GitHub</a><a href="resume.html"><span class="z" lang="zh-Hant">履歷</span><span class="e" lang="en">Résumé</span></a><a href="blog.html"><span class="z" lang="zh-Hant">文章</span><span class="e" lang="en">Blog</span></a></div>
+<p class="note"><span class="z" lang="zh-Hant">這是我的個人網站，不代表任何任職單位。網站裡的案件示範都是假資料。</span><span class="e" lang="en">This is my personal site and does not speak for any employer. Every case shown in the demos is made up.</span></p>
+</div></footer>
+<script src="assets/site.js"></script>
+<script>
+{ // 流程對照
+  const b = document.getElementById('swap'), s = document.getElementById('stages'), say = document.getElementById('swapsay');
+  b.addEventListener('click', () => { const on = s.classList.toggle('done'); b.setAttribute('aria-pressed', on);
+    b.innerHTML = on ? T('看原本的做法', 'Show the original way') : T('換成工作台的做法', 'Switch to the workbench');
+    say.innerHTML = on ? T('綠色：工具接手的部分', 'Green: handled by the tool') : T('黃色：搬資料的雜事', 'Yellow: busywork'); });
+}
+{ // 打卡對照
+  const $ = i => document.getElementById(i);
+  const tabs = [['行事曆', 'Calendar'], ['Notion', 'Notion'], ['雲端硬碟', 'Drive'], ['調查系統', 'Case system']];
+  const jobs = [[2, '建立訪查資料夾', 'Create the visit folder'], [0, '把資料夾連結貼到行事曆', 'Paste the folder link in the calendar'], [3, '開一份訪查紀錄', 'Start a visit record'], [1, '更新外出狀態和訪查日期', 'Update visit status and date']];
+  let step = 0, tab = 1, clicks = 0, punched = false;
+  const draw = () => {
+    $('tabs').innerHTML = tabs.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="${i === tab}">${T(...t)}</button>`).join('');
+    const j = jobs[step];
+    $('pane').innerHTML = !j ? `<p><b>${T('四件事都做完了', 'All four chores done')}</b></p><button class="btn plain" id="again" type="button">${T('重來', 'Start over')}</button>`
+      : j[0] === tab ? `<p>DEMO-07</p><button class="btn" id="do" type="button">${T(j[1], j[2])}</button>` : `<p>${T(`下一件事不在這裡，請切到「${tabs[j[0]][0]}」`, `The next chore isn’t here. Switch to ${tabs[j[0]][1]}.`)}</p>`;
+    $('oldt').innerHTML = jobs.map((x, i) => `<li class="${i < step ? 'ok' : i === step ? 'now' : ''}">${T(x[1], x[2])}</li>`).join('');
+    $('oldc').innerHTML = T(`按了 ${clicks} 下`, `${clicks} click${clicks === 1 ? '' : 's'}`);
+    $('res').innerHTML = !jobs[step] && punched ? T(`你剛剛按了 ${clicks} 下，打卡只要 1 下。每一趟外出、每一個案件都要重來一次。`, `You clicked ${clicks} times. Checking in took 1. And this repeats for every case on every trip.`) : '';
+  };
+  const fresh = () => { $('newt').innerHTML = jobs.map(x => `<li>${T(x[1], x[2])}</li>`).join(''); $('newc').innerHTML = T('按了 0 下', '0 clicks'); };
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || +b.dataset.i === tab) return; tab = +b.dataset.i; if (jobs[step]) clicks++; draw(); $('tabs').children[tab].focus({ preventScroll: true }); });
+  $('pane').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'do') { clicks++; step++; } else { step = clicks = 0; tab = 1; } draw(); });
+  $('punch').addEventListener('click', () => { if (punched) return; punched = true; $('punch').innerHTML = T('已打卡', 'Checked in'); $('punch').setAttribute('aria-pressed', true); $('newc').innerHTML = T('按了 1 下', '1 click');
+    [...$('newt').children].forEach((l, i) => setTimeout(() => { l.classList.add('ok'); if (i === 3) draw(); }, calm ? 0 : 450 * (i + 1))); });
+  fresh(); draw();
+}
+{ // 期限看板：每個案件有「發生過的事」，規則算出下一個期限
+  const cases = [
+    { n: 'DEMO-01', z: '白狗，短鍊', e: 'White dog, short chain', at: 0, ev: [] },
+    { n: 'DEMO-02', z: '陽台的貓籠', e: 'Cat cage on a balcony', at: 1, ev: [[2, 'c']] },
+    { n: 'DEMO-03', z: '鳥籠太小', e: 'Birdcage too small', at: 0, ev: [[1, 'c'], [9, 'v']] },
+    { n: 'DEMO-04', z: '犬舍沒有遮蔽', e: 'Kennel without shelter', at: 0, ev: [[2, 'c'], [14, 'v'], [36, 'u']] },
+    { n: 'DEMO-05', z: '兔子沒有水', e: 'Rabbit without water', at: 12, ev: [[13, 'c'], [20, 'v']] }];
+  const rule = { '': [3, '聯繫通報人', 'Contact the reporter'], c: [30, '第一次訪查', 'First visit'], v: [30, '更新進度', 'Update'], u: [30, '更新進度', 'Update'] };
+  const r = document.getElementById('day'), o = document.getElementById('dayo'), cols = [...document.querySelectorAll('#board .col')];
+  const els = cases.map(c => { const d = document.createElement('div'); d.className = 'case'; return d; });
+  const draw = () => {
+    const d = +r.value, was = els.map(e => e.isConnected && e.getBoundingClientRect());
+    o.innerHTML = T(`第 ${d} 天`, `Day ${d}`);
+    const n = [0, 0, 0];
+    cases.forEach((c, i) => {
+      if (d < c.at) return els[i].remove();
+      const done = c.ev.filter(x => x[0] <= d).pop(), [span, z, e] = rule[done ? done[1] : ''];
+      const from = done && done[1] !== 'c' ? done[0] : c.at, left = from + span - d, k = left < 0 ? 2 : left <= (span === 3 ? 1 : 5) ? 1 : 0;
+      els[i].innerHTML = `<b>${c.n}　${T(c.z, c.e)}</b>${left < 0 ? T(`${z}：逾期 ${-left} 天`, `${e}: ${-left} day${left === -1 ? '' : 's'} late`) : left === 0 ? T(`${z}：今天到期`, `${e}: due today`) : T(`${z}：剩 ${left} 天`, `${e}: ${left} day${left === 1 ? '' : 's'} left`)}`;
+      n[k]++; if (els[i].parentNode !== cols[k].lastElementChild) cols[k].lastElementChild.append(els[i]);
+    });
+    cols.forEach((c, i) => { c.querySelector('h3>span:last-child').textContent = n[i]; });
+    if (!calm) els.forEach((e, i) => { if (!was[i] || !e.isConnected) return; const b = e.getBoundingClientRect(), x = was[i].left - b.left, y = was[i].top - b.top; if (Math.abs(x) + Math.abs(y) > 4) e.animate([{ transform: `translate(${x}px,${y}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.9,.25,1.05)' }); });
+  };
+  r.addEventListener('input', draw); draw();
+}
+{ // 早上流程
+  const run = document.getElementById('run'), li = [...document.querySelectorAll('#flow li')], say = document.getElementById('gatesay'), box = document.getElementById('reqs');
+  const reqs = [['寄出給通報人的回信', 'Send the reply to a reporter'], ['把兩封來信記進案件', 'Log two emails to their cases'], ['建立新案的欄位和分類', 'Fill in fields for a new case'], ['DEMO-03 超過 30 天沒更新，排一次複查', 'DEMO-03 is 30 days stale: plan a revisit']];
+  const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms));
+  run.addEventListener('click', async () => {
+    run.disabled = true; box.innerHTML = ''; li.forEach(l => l.className = ''); say.innerHTML = T('AI 正在擬稿，還沒寫進任何系統', 'The AI is drafting. Nothing has been written anywhere');
+    for (const l of li) { l.className = 'on'; await wait(520); l.className = 'ok'; }
+    say.innerHTML = T(`${reqs.length} 件事等你決定`, `${reqs.length} decisions for you`);
+    box.innerHTML = reqs.map(q => `<div class="req"><p>${T(...q)}</p><span><button class="y" type="button">${T('同意', 'Approve')}</button> <button type="button">${T('退回', 'Send back')}</button></span></div>`).join('');
+    run.disabled = false; run.innerHTML = T('再跑一次', 'Run again');
+  });
+  box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const q = b.closest('.req'), y = b.classList.contains('y'); q.dataset.r = 1; b.parentNode.innerHTML = `<em>${y ? T('已同意', 'Approved') : T('退回修改', 'Sent back')}</em>`;
+    const n = box.querySelectorAll('.req:not([data-r])').length; say.innerHTML = n ? T(`還有 ${n} 件事等你決定`, `${n} left to decide`) : T('都決定好了。只有你同意的會執行', 'All decided. Only what you approved goes ahead'); });
+}
+{ // 發文規則
+  const b = document.getElementById('rule'), m = document.getElementById('memo');
+  b.addEventListener('click', () => { const on = m.classList.toggle('ruled'); b.setAttribute('aria-pressed', on); b.innerHTML = on ? T('看原本的筆記', 'Show the raw notes') : T('套用發文規則', 'Apply the writing rules'); });
+}
+</script>
+</body>
+</html>
